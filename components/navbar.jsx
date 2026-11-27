@@ -106,8 +106,9 @@ export default function Navbar() {
                                     <Link href="/PAGES/about/meet-our-team" className="block px-5 py-3 font-bold text-base text-[#012289] hover:bg-[#0056b3] hover:text-white">
                                         Meet Our Team
                                     </Link>
-                                    <Link href="/PAGES/about/offices" className="block px-5 py-3 font-bold text-base text-[#012289] hover:bg-[#0056b3] hover:text-white">
-                                        Offices
+                                   
+                                    <Link href="/PAGES/about/corporate-events" className="block px-5 py-3 font-bold text-base text-[#012289] hover:bg-[#0056b3] hover:text-white">
+                                       Corporate Events
                                     </Link>
                                 </div>
                             </div>
@@ -190,8 +191,9 @@ export default function Navbar() {
                                     <Link href="/PAGES/about/meet-our-team" onClick={() => setMobileMenuIsOpen(false)} className="block font-bold py-2 pl-3 text-[#012289] hover:bg-[#012289] hover:text-white text-sm">
                                         Meet Our Team
                                     </Link>
-                                    <Link href="/PAGES/about/offices" onClick={() => setMobileMenuIsOpen(false)} className="block font-bold py-2 pl-3 text-[#012289] hover:bg-[#012289] hover:text-white text-sm">
-                                        Offices
+                                    
+                                    <Link href="/PAGES/about/corporate-events" onClick={() => setMobileMenuIsOpen(false)} className="block font-bold py-2 pl-3 text-[#012289] hover:bg-[#012289] hover:text-white text-sm">
+                                        Corporate Events
                                     </Link>
                                 </div>
                             )}

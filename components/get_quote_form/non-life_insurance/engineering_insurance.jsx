@@ -1,14 +1,17 @@
 "use client";
-import { useRef, useState } from "react";
-import {Engineeringform} from "../../../lib/submitInsuranceform";
+import { useEffect, useRef, useState } from "react";
+import {BondSuretyForm } from "../../../lib/submitInsuranceform";
 import SuccessModal from "../../success_message";
 import CaptchaModal from "../../capcha";
 import useBirthdayAge from "../../../lib/userBirthdayAge";
+import RoundedSelect from "../../../components/rounded_select";
+
+const SEX_OPTIONS = ["Male", "Female"];
 
 const inputClass =
-  "w-full border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 transition-colors focus:border-[#1a9cc4] focus:outline-none focus:ring-2 focus:ring-[#1a9cc4]/30";
-const labelClass =
-  "mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#14678d]";
+  "w-full border rounded-xl border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 transition-colors focus:border-[#1a9cc4] focus:outline-none focus:ring-2 focus:ring-[#1a9cc4]/30";
+
+const labelClass = "mb-2 block text-[15px] font-medium text-[#1a9cc4]";
 
 function Field({ id, label, required, className = "", children }) {
   return (
@@ -26,23 +29,25 @@ function Section({ number, title, children }) {
   return (
     <section className="border-b border-gray-200 px-5 py-6 sm:px-8">
       <div className="mb-5 flex items-center gap-3">
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center bg-[#012289] text-sm font-bold text-white">
-          {number}
-        </span>
-        <h3 className="text-base font-bold text-[#012289]">{title}</h3>
+        
+        <h3 className="text-[16px] sm:text-lg font-semibold text-[#012289]">{title}</h3>
       </div>
       {children}
     </section>
   );
 }
 
-export default function Engineering(){
+export default function BondSurety(){
   const formRef = useRef(null);
   const { age, today, onBirthdayChange, resetAge } = useBirthdayAge();
   const [showCaptcha, setShowCaptcha] = useState(false);
   const [busy, setBusy] = useState(false);
   const [captchaError, setCaptchaError] = useState("");
   const [showSuccess, setShowSuccess] = useState(false);
+
+  const [sex, setSex] = useState("");
+  
+ 
 
   // Step 1: open the captcha (browser validation has already run).
   const handleSubmit = (e) => {
@@ -69,7 +74,7 @@ export default function Engineering(){
         return;
       }
 
-      const { error } = await Engineeringform(
+      const { error } = await BondSuretyForm(
         new FormData(formRef.current)
       );
 
@@ -81,6 +86,7 @@ export default function Engineering(){
 
       formRef.current.reset();
       resetAge();
+      setSex("");
       setShowCaptcha(false);
       setShowSuccess(true);
     } catch (err) {
@@ -94,16 +100,15 @@ export default function Engineering(){
 
   return (
     <>
-    
     <form
     ref={formRef}
       onSubmit={handleSubmit}
-      className="w-full border border-gray-200 border-t-4 border-t-[#012289] bg-white shadow-sm"
+      className="w-full rounded-2xl border border-gray-200 border-t-4 border-t-[#1a9cc4] bg-white shadow-sm"
     >
       {/* Header */}
       <header className="border-b border-gray-200 bg-gray-50 px-5 py-5 sm:px-8">
-        <h2 className="text-xl font-bold text-[#012289]">
-          Please fill out the form
+       <h2 className=" text-[18px] sm:text-xl font-bold text-[#012289]">
+          Please Complete the Bond and Surety Insurance Form
         </h2>
         <p className="mt-1 text-sm text-gray-600">
           Fields marked <span className="text-red-600">*</span> are required.
@@ -123,21 +128,16 @@ export default function Engineering(){
               className={inputClass}
             />
           </Field>
-          <Field id="sex" label="Sex" required>
-            <select
+           <Field id="sex" label="Sex" required>
+             <RoundedSelect
               id="sex"
               name="sex"
+              options={SEX_OPTIONS}
+              value={sex}
+              onChange={setSex}
               required
-              defaultValue=""
-              className={inputClass}
-            >
-              <option value="" disabled>
-                Select
-              </option>
-              <option value="Male">Male</option>
-              <option value="Female">Female</option>
-            </select>
-          </Field>
+              />
+              </Field>
         </div>
 
         <Field id="registeredName" label="Registered Name (if any)" className="mt-4">
@@ -242,7 +242,6 @@ export default function Engineering(){
               />
             </Field>
           </div>
-
         <div className="mt-4">
           <label htmlFor="supportingImage" className={labelClass}>
             
@@ -252,7 +251,7 @@ export default function Engineering(){
             name="supportingImage"
             type="file"
             accept="image/*"
-            className="block w-full border border-dashed border-gray-400 bg-gray-50 p-3 text-sm text-gray-700 file:mr-4 file:border-0 file:bg-[#14678d] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:border-[#14678d] hover:file:bg-[#012289]"
+            className="block w-full border border-dashed border-gray-400 bg-gray-50 p-3 text-sm text-gray-700 file:mr-4 file:border-0 file:bg-[#1a9cc4] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:border-[##1a9cc4] hover:file:bg-[#012289]"
           />
           <p className="mt-1.5 text-xs text-gray-500">
             Please wait for the upload status to display before submitting the
@@ -268,7 +267,7 @@ export default function Engineering(){
             type="checkbox"
             name="agreed"
             required
-            className="mt-1 h-4 w-4 shrink-0 accent-[#14678d]"
+            className="mt-1 h-4 w-4 shrink-0 accent-[#1a9cc4]"
           />
           <span>
             By clicking the Submit button, I acknowledge that I have read and
@@ -290,22 +289,22 @@ export default function Engineering(){
       <footer className="flex justify-end bg-gray-50 px-5 py-5 sm:px-8">
         <button
           type="submit"
-          className="w-full bg-[#012289] px-10 py-3 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#14678d] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1a9cc4] focus-visible:ring-offset-2 sm:w-auto"
+          className="w-full bg-[#012289] px-10 py-3 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#1a9cc4] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1a9cc4] focus-visible:ring-offset-2 sm:w-auto"
         >
           Submit
         </button>
       </footer>
     </form>
 
-  {showCaptcha && (
-                           <CaptchaModal
-                             onToken={handleToken}
-                             onClose={() => setShowCaptcha(false)}
-                             busy={busy}
-                             error={captchaError}
-                           />
-                         )}
-                         {showSuccess && <SuccessModal onClose={() => setShowSuccess(false)} />}
-                       </>
+    {showCaptcha && (
+      <CaptchaModal
+        onToken={handleToken}
+        onClose={() => setShowCaptcha(false)}
+        busy={busy}
+        error={captchaError}
+      />
+    )}
+    {showSuccess && <SuccessModal onClose={() => setShowSuccess(false)} />}
+    </>
   );
 }

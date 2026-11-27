@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -10,11 +10,8 @@ import {
   Sparkles,
 } from "lucide-react";
 
-
 import Container from "../../../Layout/container";
 import { IMAGES } from "../../../constants/images";
-
-
 
 const slides = [
   IMAGES.image4,
@@ -27,8 +24,7 @@ const slides = [
   IMAGES.image11,
 ].filter(Boolean);
 
-
-  export default function Hero1() {
+export default function Hero1() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [currentSlide, setCurrentSlide] = useState(0);
 
@@ -81,7 +77,6 @@ const slides = [
         <div className="grid grid-cols-1 lg:grid-cols-2 sm:pt-12 gap-12 xl:gap-20 items-center">
           {/* ================= LEFT CONTENT ================= */}
           <div className="text-center lg:text-left">
-            
             <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-[4.2rem] font-bold tracking-tight leading-[1.08] mb-6">
               <span className="block text-gray-900">Protect What</span>
 
@@ -92,7 +87,7 @@ const slides = [
               <span className="block text-gray-900">Invest in Your Future.</span>
             </h1>
 
-            <p className="text-gray-600 text-[16px] sm:text-[18px]  leading-6 sm:leading-7 max-w-xl mx-auto lg:mx-0 mb-8">
+            <p className="text-gray-600 text-[16px] sm:text-[18px] leading-6 sm:leading-7 max-w-xl mx-auto lg:mx-0 mb-8">
               Find the right insurance and investment plan. With local
               expertise and trusted partners, MAXIN makes it easy to compare
               your options and get started today.
@@ -149,7 +144,8 @@ const slides = [
               <div className="absolute -top-4 -right-4 w-full h-full rounded-[2rem] bg-blue-100/60 rotate-2" />
               <div className="absolute -bottom-4 -left-4 w-full h-full rounded-[2rem] bg-cyan-100/50 -rotate-2" />
 
-              <div className="relative h-[350px] sm:h-[450px] lg:h-[520px] xl:h-[580px] w-full overflow-hidden rounded-[2rem] shadow-2xl border border-white">
+              {/* Size comes from the aspect ratio, so it scales with the screen width */}
+              <div className="relative w-full aspect-[4/3] lg:aspect-square overflow-hidden rounded-[2rem] shadow-2xl border border-white">
                 {slides.map((img, index) => (
                   <Image
                     key={index}
@@ -165,12 +161,11 @@ const slides = [
                   />
                 ))}
 
-                <div className="absolute inset-0 z-[3] bg-gradient-to-t from-black/45 via-transparent to-black/5 pointer-events-none" />
-
-                <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-[6] flex items-center gap-2 px-3 py-2 rounded-full bg-black/25 backdrop-blur-md">
+                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-[6] flex items-center gap-2 px-3 py-2 rounded-full bg-black/25 backdrop-blur-md">
                   {slides.map((_, index) => (
                     <button
                       key={index}
+                      type="button"
                       aria-label={`Go to slide ${index + 1}`}
                       onClick={() => setCurrentSlide(index)}
                       className={`rounded-full transition-all duration-300 ${

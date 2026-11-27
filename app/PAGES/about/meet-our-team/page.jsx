@@ -67,7 +67,7 @@ export default function BoardOfDirectors() {
         />
 
         {/* Dark overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0056b3]/80 via-[#003b63]/80 to-[#003b63]/40" />
+        <div className="absolute inset-0  bg-[#012289]/85" />
 
         {/* Decorative Glow */}
         <div className="absolute -left-32 top-20 h-80 w-80 rounded-full bg-cyan-400/10 blur-[100px]" />
@@ -90,7 +90,7 @@ export default function BoardOfDirectors() {
               </h1>
 
               {/* Description */}
-              <p className="mx-auto mb-8 max-w-2xl text-base leading-8 text-white sm:text-[18px] text-center">
+              <p className="mx-auto mb-8 max-w-2xl text-base leading-6 sm:leading-7 text-white sm:text-[18px] text-center">
                 Our team of dedicated professionals brings years of industry experience, expertise, and integrity 
                 to deliver personalized insurance and investment solutions. We are committed to guiding you every 
                 step of the way toward a more secure future and greater financial confidence.

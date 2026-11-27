@@ -5,6 +5,8 @@ import Services from  "./services";
 import About from  "./about";
 import ProductsAndPartners from  "./partners";
 import CustomerExperience from  "./customerexperience";
+import Video from "./video";
+
 
 
 export default function InsuranceInvestment() {
@@ -13,8 +15,11 @@ export default function InsuranceInvestment() {
       <Hero />
       <Services />
       <About />
+      <Video/>
       <ProductsAndPartners />
       <CustomerExperience />
+      
+
     </>
   );
 }

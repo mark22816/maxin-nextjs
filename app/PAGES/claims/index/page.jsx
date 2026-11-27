@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ShieldCheck, HeartHandshake, Stethoscope, CheckCircle2 } from "lucide-react";
+import { CheckCircle2, ArrowRight } from "lucide-react";
 import Container from "../../../../Layout/container";
 import { IMAGES } from "../../../../constants/images";
 import ClaimsAccordion from "../non-life-claims/page";
@@ -17,23 +17,23 @@ export default function GetQuote() {
             key: "nonlife",
             label: "Non-Life Claims",
             hint: "Property, fire, motor and more",
-            Icon: ShieldCheck,
+            image: "/images/claims/non-life.jpg",
         },
         {
             key: "life",
             label: "Life Claims",
             hint: "Benefits for you and your family",
-            Icon: HeartHandshake,
+            image: "/images/claims/life.jpg",
         },
         {
             key: "hmo",
             label: "HMO",
             hint: "Health and medical coverage",
-            Icon: Stethoscope,
+            image: "/images/claims/hmo.jpg",
         },
     ];
 
-    // Content shown below the buttons (add the HMO page here when it's ready)
+    // Content shown below the buttons
     const content = {
         nonlife: (
             <Container>
@@ -60,8 +60,8 @@ export default function GetQuote() {
                     />
 
                     {/* Dark overlay: solid on mobile, gradient on desktop */}
-                    <div className="absolute inset-0 bg-[#003b63]/75 lg:hidden" />
-                    <div className="absolute inset-0 hidden bg-gradient-to-r from-[#003b63]/95 via-[#0056b3]/80 to-[#003b63]/40 lg:block" />
+                  
+                    <div className="absolute inset-0   bg-[#012289]/85" />
 
                     {/* Soft glow effects */}
                     <div className="absolute -top-20 -left-20 h-72 w-72 rounded-full bg-cyan-400/10 blur-3xl" />
@@ -80,7 +80,7 @@ export default function GetQuote() {
                                 Claims
                             </h1>
 
-                            <p className="mx-auto mb-8 max-w-xl text-center text-base leading-8 text-white sm:text-[18px] lg:mx-0 lg:text-justify">
+                            <p className="mx-auto mb-8 max-w-xl text-center text-base leading-6 sm:leading-7 text-white sm:text-[18px] lg:mx-0 lg:text-justify">
                                 <span className="block">
                                     Insurance claims can be complex, but we simplify the process for you. Whether it's Life, HMO, Non-Life or Health Insurance, we ensure a smooth experience.
                                     From securing life insurance benefits to settling property damage claims swiftly, we're dedicated to efficiency and professionalism.
@@ -102,58 +102,91 @@ export default function GetQuote() {
                         <h2 className="pt-4 text-3xl sm:text-4xl font-extrabold  tracking-wide text-[#1a9cc4]">
                             Claims Requirements
                         </h2>
-                        
+                        <p className="mt-3 max-w-xl text-base text-gray-600 sm:text-lg">
+                            Choose your claim type to see the steps and documents you need.
+                        </p>
                     </div>
 
                     <div
                         role="tablist"
                         aria-label="Claim type"
-                        className="mx-auto grid max-w-5xl grid-cols-1 gap-4 md:grid-cols-3 md:gap-6"
+                        className="mx-auto grid max-w-6xl grid-cols-1 gap-5 md:grid-cols-3 md:gap-6"
                     >
-                        {links.map(({ key, label, hint, Icon }) => {
+                        {links.map(({ key, label, hint, image }) => {
                             const isActive = active === key;
                             return (
                                 <button
                                     key={key}
+                                    id={`claims-tab-${key}`}
                                     type="button"
                                     role="tab"
                                     aria-selected={isActive}
+                                    aria-controls="claims-panel"
                                     onClick={() => setActive(key)}
-                                    className={`relative flex min-h-24 cursor-pointer items-center gap-4 rounded-2xl border-2 p-5 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#1a9cc4]/40 active:scale-[0.98] ${
+                                    className={`group relative flex cursor-pointer flex-col shadow-md  overflow-hidden rounded-2xl border- bg-white text-left   focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#1a9cc4]/40  ${
                                         isActive
-                                            ? "border-[#012289] bg-[#012289]/5 shadow-md"
-                                            : "border-gray-200 bg-white hover:border-[#1a9cc4] hover:bg-[#1a9cc4]/5"
+                                            ? "border-[#012289] shadow-xl -translate-y-1"
+                                            : ""
                                     }`}
                                 >
-                                    <span
-                                        className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-xl transition-colors duration-200 ${
-                                            isActive
-                                                ? "bg-[#012289] text-white"
-                                                : "bg-[#1a9cc4]/10 text-[#1a9cc4]"
-                                        }`}
-                                    >
-                                        <Icon className="h-7 w-7" strokeWidth={1.75} />
+                                    {/* Image */}
+                                    <span className="relative block h-38 w-full overflow-hidden sm:h-40">
+                                        <Image
+                                            src={image}
+                                            alt=""
+                                            fill
+                                            sizes="(min-width: 768px) 33vw, 100vw"
+                                            className="object-cover"
+                                        />
+
+                                        {/* Overlay */}
+                                        <span
+                                            aria-hidden="true"
+                                            className={`absolute inset-0 transition-colors duration-300 ${
+                                                isActive
+                                                    ? "bg-gradient-to-t from-[#012289]/80 via-[#012289]/20 to-transparent"
+                                                    : "bg-gradient-to-t from-black/50 via-black/10 to-transparent"
+                                            }`}
+                                        />
+
+                                        {/* Active check */}
+                                        {isActive && (
+                                            <span className="absolute right-3 top-3 flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#012289] shadow-md">
+                                                <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                                                Selected
+                                            </span>
+                                        )}
                                     </span>
 
-                                    <span className="flex flex-col">
+                                    {/* Text */}
+                                    <span className="flex items-center justify-between gap-3 p-5">
+                                        <span className="flex flex-col">
+                                            <span
+                                                className={`text-lg font-bold transition-colors duration-200 ${
+                                                    isActive ? "text-[#012289]" : "text-gray-800"
+                                                }`}
+                                            >
+                                                {label}
+                                            </span>
+                                            <span className="mt-1 text-sm text-gray-500">
+                                                {hint}
+                                            </span>
+                                        </span>
+
                                         <span
-                                            className={`text-base font-semibold ${
-                                                isActive ? "text-[#012289]" : "text-gray-800"
+                                            aria-hidden="true"
+                                            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
+                                                isActive
+                                                    ? "bg-[#012289] text-white"
+                                                    : "bg-[#1a9cc4]/10 text-[#1a9cc4] group-hover:bg-[#1a9cc4] group-hover:text-white"
                                             }`}
                                         >
-                                            {label}
-                                        </span>
-                                        <span className="mt-0.5 text-sm text-gray-500">
-                                            {hint}
+                                            <ArrowRight className="h-4 w-4" />
                                         </span>
                                     </span>
 
-                                    {isActive && (
-                                        <CheckCircle2
-                                            className="absolute right-4 top-4 h-5 w-5 text-[#012289]"
-                                            aria-hidden="true"
-                                        />
-                                    )}
+                                    {/* Active bottom bar */}
+                                  
                                 </button>
                             );
                         })}
@@ -161,7 +194,12 @@ export default function GetQuote() {
                 </Container>
             </section>
 
-            <section className="w-full bg-white py-10 mt-20">
+            <section
+                id="claims-panel"
+                role="tabpanel"
+                aria-labelledby={`claims-tab-${active}`}
+                className="w-full bg-white py-10 mt-10"
+            >
                 {content[active]}
             </section>
         </>

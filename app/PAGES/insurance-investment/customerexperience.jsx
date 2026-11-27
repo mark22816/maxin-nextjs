@@ -37,7 +37,7 @@ export default function CustomerExperience() {
     <section className="w-full py-16 md:py-18 bg-gray-50 relative overflow-hidden">
       <Container>
         <div className="max-w-3xl mx-auto text-center px-4">
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#012289] mb-6">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#012289] mb-6">
             Customer Experience
           </h2>
           <p className="text-16 sm:text-[18px]  text-gray-600 mb-10">

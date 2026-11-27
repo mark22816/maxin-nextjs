@@ -4,7 +4,7 @@ import SuccessModal from "../../../components/success_message";
 import CaptchaModal from "../../../components/capcha"
 import Link from "next/link";
 import Container from "../../../Layout/container";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const PRODUCTS = [
     "Life Insurance",
@@ -19,19 +19,23 @@ const SALUTATIONS = ["Mr.", "Ms.", "Mrs."];
 const MAX_FILE_MB = 5;
 
 // Change this one value to change the background of all three cards
-const CARD_BG = "bg-gray-50";
+const CARD_BG = "rounded-2xl border border-gray-200 bg-white px-6 py-8 shadow-sm sm:px-8 sm:py-10";
 
 const inputClass = (hasError) =>
-    `w-full border bg-white px-3.5 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:ring-2 ${
+    `w-full border rounded-xl border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#3b97ee] focus:outline-none ${
         hasError
             ? "border-red-500 focus:border-red-500 focus:ring-red-500/30"
             : "border-[#1d688b] focus:border-[#012289] focus:ring-[#012289]/30"
     }`;
 
+
+const labelClass = "mb-2 block text-[15px] font-medium text-[#1a9cc4]";
+
+
 function Field({ id, label, error, children }) {
     return (
         <div>
-            <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-gray-800">
+            <label htmlFor={id} className={labelClass}>
                 {label} <span className="text-red-500" aria-hidden="true">*</span>
             </label>
             {children}
@@ -62,6 +66,19 @@ export default function LifeMutualFunds() {
     const [busy, setBusy] = useState(false);
     const [captchaError, setCaptchaError] = useState("");
     const [showSuccess, setShowSuccess] = useState(false);
+
+    const [salutationOpen, setSalutationOpen] = useState(false);
+    const salutationRef = useRef(null);
+
+    useEffect(() => {
+        const handleClickOutside = (e) => {
+            if (salutationRef.current && !salutationRef.current.contains(e.target)) {
+                setSalutationOpen(false);
+            }
+        };
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => document.removeEventListener("mousedown", handleClickOutside);
+    }, []);
 
     const today = new Date().toISOString().split("T")[0];
 
@@ -171,13 +188,13 @@ export default function LifeMutualFunds() {
 
     return (
         <>
-        <section className="w-full bg-white py-10 lg:py-16">
+        <section className="w-full bg-white py-10 lg:py-16 ">
             <Container>
                 <form
                     ref={formRef}
                     onSubmit={handleSubmit}
                     noValidate
-                    className="grid items-start gap-6 lg:grid-cols-[1fr_1.4fr]"
+                    className="grid items-start  gap-6 lg:grid-cols-[1fr_1.4fr]"
                 >
                     {/* 1. Select Products */}
                     <fieldset
@@ -185,10 +202,10 @@ export default function LifeMutualFunds() {
                         className={` ${CARD_BG} p-6 shadow-sm sm:p-8`}
                     >
                         <legend className="sr-only">Select products</legend>
-                        <h2 className="text-xl font-bold text-[#012289]" aria-hidden="true">
-                            1. Select Products
+                        <h2 className="text-[18px] sm:text-[20px] font-bold text-[#012289]" aria-hidden="true">
+                            Select Products
                         </h2>
-                        <p className="mt-1 mb-5 text-sm text-[#1d688b]">You can select multiple types of insurance.</p>
+                        <p className="mt-1 mb-5 text-[14px] sm:text-[16px] font-medium text-[#1a9cc4]">You can select multiple types of insurance.</p>
 
                         <div className="space-y-3">
                             {PRODUCTS.map((name, i) => {
@@ -197,9 +214,9 @@ export default function LifeMutualFunds() {
                                     <label
                                         key={name}
                                         htmlFor={`product-${i}`}
-                                        className={`flex cursor-pointer items-center gap-3  border px-4 py-3 transition-colors focus-within:ring-2 focus-within:ring-[#012289]/30 ${
+                                        className={`flex cursor-pointer items-center gap-3 rounded-3xl    px-4 py-3 transition-colors  ${
                                             checked
-                                                ? "border-[#012289] bg-white"
+                                                ? "border-[#1a9cc4]  bg-white"
                                                 : errors.products
                                                 ? "border-red-400 bg-white/60"
                                                 : "border-transparent bg-white/60 hover:bg-white"
@@ -212,9 +229,9 @@ export default function LifeMutualFunds() {
                                             type="checkbox"
                                             checked={checked}
                                             onChange={() => toggleProduct(name)}
-                                            className="h-5 w-5 shrink-0 cursor-pointer border-gray-400 accent-[#012289] focus:outline-none"
+                                            className="h-4 w-4  shrink-0 cursor-pointer border-gray-400 accent-[#1a9cc4] focus:outline-none rounded-3xl"
                                         />
-                                        <span className="text-base font-bold text-[#012289]">{name}</span>
+                                        <span className="text-[16px] sm:text-[18px] font-bold text-[#012289]">{name}</span>
                                     </label>
                                 );
                             })}
@@ -229,29 +246,68 @@ export default function LifeMutualFunds() {
 
                     {/* 2. Client Information */}
                     <div className={` ${CARD_BG} p-6 shadow-sm sm:p-8`}>
-                        <h2 className="mb-6 text-xl font-bold text-[#012289]">2. Client Information</h2>
+                        <h2 className="mb-6 text-[18px] sm:text-xl font-bold text-[#012289]"> Client Information</h2>
 
                         <div className="space-y-5">
                             <Field id="salutation" label="Salutation" error={errors.salutation}>
-                                <select
-                                    id="salutation"
-                                    name="salutation"
-                                    value={salutation}
-                                    onChange={(e) => {
-                                        setSalutation(e.target.value);
-                                        setErrors((er) => ({ ...er, salutation: undefined }));
-                                    }}
-                                    aria-invalid={!!errors.salutation}
-                                    aria-describedby={errors.salutation ? "salutation-error" : undefined}
-                                    className={inputClass(!!errors.salutation)}
-                                >
-                                    <option value="">Select…</option>
-                                    {SALUTATIONS.map((s) => (
-                                        <option key={s} value={s}>
-                                            {s}
-                                        </option>
-                                    ))}
-                                </select>
+                                <div className="relative" ref={salutationRef}>
+                                    <button
+                                        type="button"
+                                        id="salutation"
+                                        onClick={() => setSalutationOpen((prev) => !prev)}
+                                        aria-haspopup="listbox"
+                                        aria-expanded={salutationOpen}
+                                        aria-invalid={!!errors.salutation}
+                                        aria-describedby={errors.salutation ? "salutation-error" : undefined}
+                                        className={`${inputClass(!!errors.salutation)} px-5 text-left relative`}
+                                    >
+                                        <span className={salutation ? "text-gray-900" : "text-gray-400"}>
+                                            {salutation || "Select…"}
+                                        </span>
+                                        <svg
+                                            className={`absolute right-5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#012289] pointer-events-none transition-transform duration-200 ${
+                                                salutationOpen ? "rotate-180" : ""
+                                            }`}
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                            stroke="currentColor"
+                                        >
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M19 9l-7 7-7-7" />
+                                        </svg>
+                                    </button>
+
+                                    {/* Keeps the value in FormData */}
+                                    <input type="hidden" name="salutation" value={salutation} />
+
+                                    <div
+                                        role="listbox"
+                                        className={`absolute z-20 mt-2 w-full overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-lg origin-top transition-all duration-200 ease-out ${
+                                            salutationOpen
+                                                ? "opacity-100 scale-y-100 pointer-events-auto"
+                                                : "opacity-0 scale-y-95 pointer-events-none"
+                                        }`}
+                                    >
+                                        {SALUTATIONS.map((s) => (
+                                            <div
+                                                key={s}
+                                                role="option"
+                                                aria-selected={salutation === s}
+                                                onClick={() => {
+                                                    setSalutation(s);
+                                                    setErrors((er) => ({ ...er, salutation: undefined }));
+                                                    setSalutationOpen(false);
+                                                }}
+                                                className={`cursor-pointer px-5 py-3 text-sm transition-colors ${
+                                                    salutation === s
+                                                        ? "bg-[#012289]/5 font-medium text-[#012289]"
+                                                        : "text-gray-700 hover:bg-gray-50"
+                                                }`}
+                                            >
+                                                {s}
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
                             </Field>
 
                             <Field id="fullName" label="Full Name" error={errors.fullName}>
@@ -332,7 +388,7 @@ export default function LifeMutualFunds() {
 
                             {/* Upload */}
                             <div>
-                                <span className="mb-1.5 block text-sm font-medium text-gray-800">
+                                <span className={labelClass}>
                                     Supporting Documents <span className="font-normal text-gray-500">(optional)</span>
                                 </span>
 
@@ -446,19 +502,19 @@ export default function LifeMutualFunds() {
                         </div>
                     </div>
                 </form>
-          
-            </Container>
-         </section>
 
-          {showCaptcha && (
-          <CaptchaModal
-          onToken={handleToken}
-          onClose={() => setShowCaptcha(false)}
-          busy={busy}
-          error={captchaError}
-          />
-          )}
-         {showSuccess && <SuccessModal onClose={() => setShowSuccess(false)} />}
-         </>
+            </Container>
+        </section>
+
+        {showCaptcha && (
+            <CaptchaModal
+                onToken={handleToken}
+                onClose={() => setShowCaptcha(false)}
+                busy={busy}
+                error={captchaError}
+            />
+        )}
+        {showSuccess && <SuccessModal onClose={() => setShowSuccess(false)} />}
+        </>
     );
 }

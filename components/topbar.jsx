@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Building2, Headset } from "lucide-react";
+import { Briefcase, Headset } from "lucide-react";
 import Container from "../Layout/container";
 
 export default function TopBar() {
@@ -10,15 +10,15 @@ export default function TopBar() {
       <Container>
         <div className="flex items-center justify-end gap-6 h-9">
           <Link
-            href="/about-us"
+            href="/PAGES/career"
             className="flex items-center gap-1.5 text-white hover:text-gray-300 font-semibold text-xs sm:text-sm transition-colors"
           >
-            <Building2 className="w-4 h-4" strokeWidth={2} />
+            <Briefcase  className="w-4 h-4" strokeWidth={2} />
             Career
           </Link>
 
           <Link
-            href="/contact-us"
+            href="/PAGES/contact-us"
             className="flex items-center gap-1.5 text-white hover:text-gray-300 font-semibold text-xs sm:text-sm transition-colors"
           >
             <Headset className="w-4 h-4" strokeWidth={2} />

@@ -208,7 +208,7 @@ export default function Hero() {
         />
 
         {/* Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#003b63]/80 via-[#003b63]/80 to-[#003b63]/80" />
+        <div className="absolute inset-0  bg-[#012289]/85" />
 
         <Container className="relative z-10">
           <h2

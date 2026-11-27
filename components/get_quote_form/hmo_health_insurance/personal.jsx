@@ -5,14 +5,14 @@ import { PersonalTypeForm } from "../../../lib/submitInsuranceform";
 import SuccessModal from "../../../components/success_message";
 
 const inputClass =
-  "w-full border border-gray-300 bg-white px-3.5 py-3 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#3b97ee] focus:outline-none";
-const labelClass = "mb-2 block text-[15px] font-medium text-[#14678d]";
+  "w-full border  rounded-xl border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#3b97ee] focus:outline-none";
+const labelClass = "mb-2 block text-[15px] font-medium text-[#1a9cc4]";
 
 function Field({ id, label, children }) {
   return (
     <div>
       <label htmlFor={id} className={labelClass}>
-        {label}
+        {label}s
       </label>
       {children}
     </div>
@@ -73,11 +73,19 @@ export default function HMOPersonal() {
 
   return (
     <>
-      <form ref={formRef} onSubmit={handleSubmit} className="w-full">
-        <div className="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
-          <h2 className="text-xl font-bold text-[#012289] sm:col-span-2">
-            Please fill out the form
-          </h2>
+      <form ref={formRef} onSubmit={handleSubmit} className="w-full rounded-2xl border border-gray-200 bg-white px-6 py-8 shadow-sm sm:px-8 sm:py-10">
+
+  <div className="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
+
+    <div className="sm:col-span-2 mb-2">
+      <h2 className="text-lg sm:text-xl font-bold text-[#012289]">
+        Complete the Form Below
+      </h2>
+      <p className="mt-2 text-sm text-gray-500">
+        Please provide the necessary information in the fields below.
+      </p>
+    </div>
+
           <Field id="fullName" label="Full Name">
             <input
               id="fullName"
@@ -152,7 +160,7 @@ export default function HMOPersonal() {
         <footer className="flex justify-end px-5 py-5 sm:px-8">
           <button
             type="submit"
-            className="w-full bg-[#012289] px-10 py-3 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#14678d] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1a9cc4] focus-visible:ring-offset-2 sm:w-auto"
+            className="w-full bg-[#012289] px-10 py-3 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#1a9cc4] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1a9cc4] focus-visible:ring-offset-2 sm:w-auto"
           >
             Submit
           </button>

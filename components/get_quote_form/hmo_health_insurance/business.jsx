@@ -11,13 +11,17 @@
  */
 
 import { useRef, useState } from "react";
-import { BusinessTypeForm} from "../../../lib/submitInsuranceform";
+import { BusinessTypeForm } from "../../../lib/submitInsuranceform";
 import CaptchaModal from "../../../components/capcha";
 import SuccessModal from "../../../components/success_message";
+import RoundedSelect from "../../../components/rounded_select";
+
+const BUSINESSREGISTERED_OPTIONS = ["Yes", "No"];
+const HAVEHMO_OPTIONS = ["Yes", "No"];
 
 const inputClass =
-  "w-full border border-gray-300 bg-white px-3.5 py-3 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#3b97ee] focus:outline-none";
-const labelClass = "mb-2 block text-[15px] font-medium text-[#14678d]";
+  "w-full border rounded-xl border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#3b97ee] focus:outline-none";
+const labelClass = "mb-2 block text-[15px] font-medium text-[#1a9cc4]";
 
 // Label + input wrapper. `id` must match the input's id.
 function Field({ id, label, className = "", children }) {
@@ -37,6 +41,9 @@ export default function HMOBusiness() {
   const [busy, setBusy] = useState(false);
   const [captchaError, setCaptchaError] = useState("");
   const [showSuccess, setShowSuccess] = useState(false);
+
+  const [businessRegistered, setBusinessRegistered] = useState("");
+  const [haveHmo, setHaveHmo] = useState("");
 
   // Step 1: open the captcha (browser validation has already run).
   const handleSubmit = (e) => {
@@ -63,9 +70,7 @@ export default function HMOBusiness() {
         return;
       }
 
-      const { error } = await BusinessTypeForm(
-        new FormData(formRef.current)
-      );
+      const { error } = await BusinessTypeForm(new FormData(formRef.current));
 
       if (error) {
         console.error(error.message, error.code, error.details, error.hint);
@@ -74,6 +79,8 @@ export default function HMOBusiness() {
       }
 
       formRef.current.reset();
+      setBusinessRegistered("");
+      setHaveHmo("");
       setShowCaptcha(false);
       setShowSuccess(true);
     } catch (err) {
@@ -86,11 +93,21 @@ export default function HMOBusiness() {
 
   return (
     <>
-      <form ref={formRef} onSubmit={handleSubmit} className="w-full">
+      <form
+        ref={formRef}
+        onSubmit={handleSubmit}
+        className="w-full rounded-2xl border border-gray-200 bg-white px-6 py-8 shadow-sm sm:px-8 sm:py-10"
+      >
         <div className="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
-           <h2 className="text-xl font-bold text-[#012289] sm:col-span-2">
-            Please fill out the form
-          </h2>
+
+          <div className="sm:col-span-2 mb-2">
+            <h2 className="text-lg sm:text-xl font-bold text-[#012289]">
+              Complete the Form Below
+            </h2>
+            <p className="mt-2 text-sm text-gray-500">
+              Please provide the necessary information in the fields below.
+            </p>
+          </div>
 
           {/* Checkboxes share one name; saved as an array. */}
           <fieldset className="sm:col-span-2">
@@ -218,35 +235,27 @@ export default function HMOBusiness() {
 
           {/* Yes/No answers are saved as text, not booleans. */}
           <Field id="registeredInPH" label="Is your business registered in the Philippines?">
-            <select
+            <RoundedSelect
               id="registeredInPH"
               name="registeredInPH"
+              options={BUSINESSREGISTERED_OPTIONS}
+              value={businessRegistered}
+              onChange={setBusinessRegistered}
+              placeholder="Select one..."
               required
-              defaultValue=""
-              className={inputClass}
-            >
-              <option value="" disabled>
-                Select one...
-              </option>
-              <option value="Yes">Yes</option>
-              <option value="No">No</option>
-            </select>
+            />
           </Field>
 
           <Field id="hasHMO" label="Do you currently have an HMO?">
-            <select
+            <RoundedSelect
               id="hasHMO"
               name="hasHMO"
+              options={HAVEHMO_OPTIONS}
+              value={haveHmo}
+              onChange={setHaveHmo}
+              placeholder="Select one..."
               required
-              defaultValue=""
-              className={inputClass}
-            >
-              <option value="" disabled>
-                Select one...
-              </option>
-              <option value="Yes">Yes</option>
-              <option value="No">No</option>
-            </select>
+            />
           </Field>
         </div>
 
@@ -281,7 +290,7 @@ export default function HMOBusiness() {
         <footer className="flex justify-end px-5 py-5 sm:px-8">
           <button
             type="submit"
-            className="w-full bg-[#012289] px-10 py-3 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#14678d] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1a9cc4] focus-visible:ring-offset-2 sm:w-auto"
+            className="w-full bg-[#012289] px-10 py-3 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#1a9cc4] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1a9cc4] focus-visible:ring-offset-2 sm:w-auto"
           >
             Submit
           </button>

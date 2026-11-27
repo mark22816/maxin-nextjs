@@ -52,7 +52,7 @@ export default function NoneLifeInsurance() {
       <main className="grid items-start md:grid-cols-[22rem_1fr] gap-10 bg-white py-18 min-h-screen">
         {/* Left: product list */}
         <aside>
-          <h2 className="mb-4 text-xl font-bold text-[#012289]">
+          <h2 className="mb-4 text-[18px] sm:text-xl font-bold text-[#012289]">
             Select Products
           </h2>
 
@@ -65,10 +65,10 @@ export default function NoneLifeInsurance() {
                   type="button"
                   onClick={() => setSelected(name)}
                   aria-pressed={isActive}
-                  className={`w-full px-7 py-2.5 text-left text-lg font-bold transition-colors ${
+                  className={`w-full rounded-md px-7 py-2.5 text-left text-md sm:text-lg font-bold transition-colors ${
                     isActive
-                      ? "bg-[#14678d] text-white"
-                      : "bg-gray-200 text-[#14678d] hover:bg-gray-300"
+                      ? "bg-[#1a9cc4] text-white"
+                      : "bg-gray-200 text-[#1a9cc4] hover:bg-gray-300"
                   }`}
                 >
                   {name}

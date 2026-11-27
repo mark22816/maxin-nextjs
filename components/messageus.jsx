@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, useEffect, useRef } from 'react';
+import Image from "next/image";
 import Container from "../Layout/container";
+
 
 const purposeOptions = [
   'General Inquiry',
@@ -12,6 +14,9 @@ const purposeOptions = [
   'Others',
 ];
 
+const inputClass =
+  'w-full bg-[#ebebeb] text-gray-700 text-sm placeholder:text-gray-500 rounded-full px-5 py-3 outline-none border border-transparent transition-all duration-200 focus:border-[#012289] focus:ring-2 focus:ring-[#012289]/20';
+
 export default function ContactForm() {
   const [formData, setFormData] = useState({
     name: '',
@@ -21,7 +26,6 @@ export default function ContactForm() {
     summary: '',
   });
 
-  const [focusedField, setFocusedField] = useState(null);
   const [purposeOpen, setPurposeOpen] = useState(false);
   const purposeRef = useRef(null);
 
@@ -29,25 +33,11 @@ export default function ContactForm() {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleFocus = (field) => setFocusedField(field);
-  const handleBlur = () => setFocusedField(null);
-
   const handleSubmit = (e) => {
     e.preventDefault();
     // TODO: wire this up to your email/API endpoint
     console.log(formData);
   };
-
-  // Determines whether a label should be "floated" to the top border
-  const isFloated = (field) => focusedField === field || formData[field] !== '';
-
-  // Shared label class generator
-  const labelClass = (field) =>
-    `absolute left-4 transition-all duration-200 ease-out pointer-events-none ${
-      isFloated(field)
-        ? 'top-0 -translate-y-1/2 text-xs bg-white px-1 text-[#012289]'
-        : 'top-1/2 -translate-y-1/2 text-base text-gray-400'
-    }`;
 
   // Close purpose dropdown on outside click
   useEffect(() => {
@@ -63,165 +53,168 @@ export default function ContactForm() {
   return (
     <section className="w-full py-12 md:py-20 bg-[#f8fcff]">
       <Container>
-        <div className="max-w-xl">
-          {/* Accent bar */}
-          <div className="w-12 h-1 bg-[#14678d] mb-4"></div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6 items-stretch">
+          {/* Left: Image */}
+          <div className="relative w-full h-56 sm:h-72  rounded lg:h-[420px] overflow-hidden self-center">
+           <Image
+           src="/images/contact.jpg"
+           alt="Machica Group MAXIN"
+             fill
+               sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
+            />
+             </div>
 
-          {/* Heading */}
-          <h2 className="text-2xl font-bold text-gray-900 mb-3">
-            Send us a message
-          </h2>
-          <p className="text-slate-600 text-base sm:text-lg  leading-relaxed">
-            You may use the form below to send us your inquiries/concerns. We shall respond to you the soonest we can.
-          </p>
+          {/* Right: Text + Form */}
+          <div>
+            {/* Heading */}
+            <h2 className="text-2xl md:text-3xl font-extrabold text-[#012289] text-center uppercase tracking-wide">
+              Send us a message
+            </h2>
 
-          <form onSubmit={handleSubmit} className="space-y-6">
-            {/* Name */}
-            <div className="relative border border-gray-300 rounded-md px-4 pt-4 pb-2 hover:border-[#1a9cc4] focus-within:border-[#012289] focus-within:ring-2 focus-within:ring-[#012289]/10 transition-all duration-200">
-              <label htmlFor="name" className={labelClass('name')}>
-                Name <span className="text-[#14678d]">*</span>
-              </label>
-              <input
-                id="name"
-                name="name"
-                type="text"
-                required
-                value={formData.name}
-                onChange={handleChange}
-                onFocus={() => handleFocus('name')}
-                onBlur={handleBlur}
-                className="w-full outline-none text-gray-700 bg-transparent pt-1"
-              />
+            {/* Double divider */}
+            <div className="flex items-center justify-center gap-1 mt-3 mb-6">
+              <span className="w-10 h-px bg-gray-800"></span>
+              <span className="w-10 h-px bg-gray-800"></span>
             </div>
 
-            {/* Email Address */}
-            <div className="relative border border-gray-300 rounded-md px-4 pt-4 pb-2 hover:border-[#1a9cc4] focus-within:border-[#012289] focus-within:ring-2 focus-within:ring-[#012289]/10 transition-all duration-200">
-              <label htmlFor="email" className={labelClass('email')}>
-                Email Address <span className="text-[#14678d]">*</span>
-              </label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                required
-                value={formData.email}
-                onChange={handleChange}
-                onFocus={() => handleFocus('email')}
-                onBlur={handleBlur}
-                className="w-full outline-none text-gray-700 bg-transparent pt-1"
-              />
-            </div>
+            {/* MAXIN text */}
+            <p className="text-[#14678d] text-sm sm:text-base leading-relaxed mb-6">
+              MAXIN Insurance Agency, a member of Machica Group, has brought local expertise in insurance and investments to Filipinos since 1999.
+              We are committed to giving Filipinos reliable protection and sound financial solutions, 
+              from choosing the right plan to assisting with claims.
+              <br />
+              Reach out to us today and let our team guide you.
+            </p>
 
-            {/* Contact Number */}
-            <div className="relative border border-gray-300 rounded-md px-4 pt-4 pb-2 hover:border-[#1a9cc4] focus-within:border-[#012289] focus-within:ring-2 focus-within:ring-[#012289]/10 transition-all duration-200">
-              <label htmlFor="contact" className={labelClass('contact')}>
-                Contact Number <span className="text-[#14678d]">*</span>
-              </label>
-              <input
-                id="contact"
-                name="contact"
-                type="tel"
-                required
-                value={formData.contact}
-                onChange={handleChange}
-                onFocus={() => handleFocus('contact')}
-                onBlur={handleBlur}
-                className="w-full outline-none text-gray-700 bg-transparent pt-1"
-              />
-            </div>
-
-            {/* Purpose - custom dropdown */}
-            <div className="relative" ref={purposeRef}>
-              <div
-                className={`group relative border rounded-md px-4 pt-4 pb-2 
-                hover:border-[#1a9cc4] transition-all duration-200 cursor-pointer
-                ${purposeOpen ? 'border-[#012289] ring-2 ring-[#012289]/10' : 'border-gray-300'}`}
-                onClick={() => setPurposeOpen((prev) => !prev)}
-              >
-                <label className={labelClass('purpose')}>
-                  Purpose <span className="text-[#14678d]">*</span>
-                </label>
-                <div className="w-full text-gray-700 pt-1 pr-8 min-h-[24px] select-none">
-                  {formData.purpose || ''}
-                </div>
-                <svg
-                  className={`absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 
-                  pointer-events-none transition-transform duration-200 ease-out
-                  ${purposeOpen ? 'rotate-180 text-[#012289]' : ''}`}
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </svg>
-                {/* Hidden input so native form validation still enforces "required" */}
+            <form onSubmit={handleSubmit} className="space-y-4">
+              {/* Row 1: Name / Email */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <input
+                  id="name"
+                  name="name"
                   type="text"
                   required
-                  value={formData.purpose}
-                  onChange={() => {}}
-                  className="absolute inset-0 opacity-0 pointer-events-none -z-10"
-                  tabIndex={-1}
-                  aria-hidden="true"
+                  placeholder="Name *"
+                  value={formData.name}
+                  onChange={handleChange}
+                  className={inputClass}
+                />
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  required
+                  placeholder="Email Address *"
+                  value={formData.email}
+                  onChange={handleChange}
+                  className={inputClass}
                 />
               </div>
 
-              {/* Options panel */}
-              <div
-                className={`absolute z-20 mt-2 w-full bg-white border border-gray-200 rounded-md 
-                shadow-lg overflow-hidden origin-top transition-all duration-200 ease-out
-                ${purposeOpen ? 'opacity-100 scale-y-100 pointer-events-auto' : 'opacity-0 scale-y-95 pointer-events-none'}`}
-              >
-                {purposeOptions.map((opt) => (
-                  <div
-                    key={opt}
-                    onClick={() => {
-                      setFormData((prev) => ({ ...prev, purpose: opt }));
-                      setPurposeOpen(false);
-                    }}
-                    className={`flex items-center justify-between px-4 py-3 text-sm cursor-pointer
-                    transition-colors duration-150
-                    ${formData.purpose === opt
-                      ? 'bg-[#012289]/5 text-[#012289] font-medium'
-                      : 'text-gray-700 hover:bg-gray-50'}`}
-                  >
-                    {opt}
-                    {formData.purpose === opt && (
-                      <svg className="w-4 h-4 text-[#012289]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
+              {/* Row 2: Contact / Purpose */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <input
+                  id="contact"
+                  name="contact"
+                  type="tel"
+                  required
+                  placeholder="Contact Number *"
+                  value={formData.contact}
+                  onChange={handleChange}
+                  className={inputClass}
+                />
 
-            {/* Summary of concern */}
-            <div className="relative border border-gray-300 rounded-md px-4 pt-4 pb-2 hover:border-[#1a9cc4] focus-within:border-[#012289] focus-within:ring-2 focus-within:ring-[#012289]/10 transition-all duration-200">
-              <label htmlFor="summary" className={labelClass('summary')}>
-                Summary of concern <span className="text-[#14678d]">*</span>
-              </label>
+                {/* Purpose - custom dropdown */}
+                <div className="relative" ref={purposeRef}>
+                  <div
+                    className={`relative bg-[#ebebeb] rounded-full px-5 py-3 text-sm cursor-pointer select-none
+                    border transition-all duration-200
+                    ${purposeOpen ? 'border-[#012289] ring-2 ring-[#012289]/20' : 'border-transparent'}`}
+                    onClick={() => setPurposeOpen((prev) => !prev)}
+                  >
+                    <span className={`block pr-8 truncate min-h-[20px] ${formData.purpose ? 'text-gray-700' : 'text-gray-500'}`}>
+                      {formData.purpose || 'Select a purpose *'}
+                    </span>
+                    <svg
+                      className={`absolute right-5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#012289]
+                      pointer-events-none transition-transform duration-200 ease-out
+                      ${purposeOpen ? 'rotate-180' : ''}`}
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M19 9l-7 7-7-7" />
+                    </svg>
+                    {/* Hidden input so native form validation still enforces "required" */}
+                    <input
+                      type="text"
+                      required
+                      value={formData.purpose}
+                      onChange={() => {}}
+                      className="absolute inset-0 opacity-0 pointer-events-none -z-10"
+                      tabIndex={-1}
+                      aria-hidden="true"
+                    />
+                  </div>
+
+                  {/* Options panel */}
+                  <div
+                    className={`absolute z-20 mt-2 w-full bg-white border border-gray-200 rounded-2xl
+                    shadow-lg overflow-hidden origin-top transition-all duration-200 ease-out
+                    ${purposeOpen ? 'opacity-100 scale-y-100 pointer-events-auto' : 'opacity-0 scale-y-95 pointer-events-none'}`}
+                  >
+                    {purposeOptions.map((opt) => (
+                      <div
+                        key={opt}
+                        onClick={() => {
+                          setFormData((prev) => ({ ...prev, purpose: opt }));
+                          setPurposeOpen(false);
+                        }}
+                        className={`flex items-center justify-between px-5 py-3 text-sm cursor-pointer
+                        transition-colors duration-150
+                        ${formData.purpose === opt
+                          ? 'bg-[#012289]/5 text-[#012289] font-medium'
+                          : 'text-gray-700 hover:bg-gray-50'}`}
+                      >
+                        {opt}
+                        {formData.purpose === opt && (
+                          <svg className="w-4 h-4 text-[#012289]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                          </svg>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Summary of concern */}
               <textarea
                 id="summary"
                 name="summary"
                 required
-                rows={5}
+                rows={6}
+                placeholder="Summary of concern *"
                 value={formData.summary}
                 onChange={handleChange}
-                onFocus={() => handleFocus('summary')}
-                onBlur={handleBlur}
-                className="w-full outline-none text-gray-700 bg-transparent resize-y pt-1"
+                className="w-full bg-[#ebebeb] text-gray-700 text-sm placeholder:text-gray-500 rounded-3xl px-5 py-4 outline-none border border-transparent resize-y transition-all duration-200 focus:border-[#012289] focus:ring-2 focus:ring-[#012289]/20"
               />
-            </div>
 
-            {/* Submit */}
-            <button
-              type="submit"
-              className="bg-gradient-to-b from-[#002288] to-blue-600 hover:from-[#012289] hover:to-blue-700 text-white sm:w-auto px-6 sm:px-8 py-3 sm:py-4 rounded-lg 
-              font-semibold text-sm sm:text-base transition-all duration-300 hover:scale-105 ">
-              Submit
-            </button>
-          </form>
+              {/* Submit */}
+              <div className="flex justify-end">
+                <button
+                  type="submit"
+                  className="inline-flex items-center gap-2 bg-[#002288] hover:bg-[#1a9cc4] text-white rounded-full px-6 py-2.5 font-bold text-sm transition-all duration-300 hover:scale-105"
+                >
+                  Send Request
+                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z" />
+                  </svg>
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
       </Container>
     </section>
