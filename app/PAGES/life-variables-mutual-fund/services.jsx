@@ -4,13 +4,17 @@ import Link from "next/link";
 import { Heart, Users, ShieldPlus, TrendingUp, GraduationCap, HandCoins } from "lucide-react";
 import Container from "../../../Layout/container";
 
+// URL of the Get Quote page (app/PAGES/get-quote/index/page.jsx)
+const FORM_PATH = "/PAGES/get-quote/index";
+
+// `name` must match the strings in PRODUCTS in the form file exactly
 const products = [
-  { id: "life-insurance", label: "Life\nInsurance", icon: Heart, href: "/life-variable-mutual-funds" },
-  { id: "retirement-plans", label: "Retirement\nPlans", icon: Users, href: "/retirement-plans" },
-  { id: "health-coverage", label: "Health\nCoverage", icon: ShieldPlus, href: "/health-coverage" },
-  { id: "mutual-funds", label: "Mutual\nFunds", icon: TrendingUp, href: "/life-variable-mutual-funds" },
-  { id: "savings-educational", label: "Savings &\nEducational Plan", icon: GraduationCap, href: "/savings-educational-plan" },
-  { id: "investment-vul", label: "Investment-Linked & VUL\nInsurance", icon: HandCoins, href: "/investment-vul-insurance" },
+  { id: "life-insurance", name: "Life Insurance", label: "Life\nInsurance", icon: Heart },
+  { id: "retirement-plans", name: "Retirement Plans", label: "Retirement\nPlans", icon: Users },
+  { id: "health-coverage", name: "Health Coverage", label: "Health\nCoverage", icon: ShieldPlus },
+  { id: "mutual-funds", name: "Mutual Funds", label: "Mutual\nFunds", icon: TrendingUp },
+  { id: "savings-educational", name: "Savings & Educational Plan", label: "Savings &\nEducational Plan", icon: GraduationCap },
+  { id: "investment-vul", name: "Investment-Linked & VUL Insurance", label: "Investment-Linked & VUL\nInsurance", icon: HandCoins },
 ];
 
 export default function ProductsServices() {
@@ -22,11 +26,11 @@ export default function ProductsServices() {
         </h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
-          {products.map(({ id, label, icon: Icon, href }) => (
+          {products.map(({ id, name, label, icon: Icon }) => (
             <Link
               key={id}
-              href={href}
-              className="group flex items-center gap-4 rounded-xl bg-white hover:bg-slate-100 hover:-translate-y-1 hover:shadow-md transition-all duration-300 ease-out px-6 py-4 text-left  animate-flip-horizontal animate-duration-1000 animate-fill-mode-bothshadow-sm"
+              href={`${FORM_PATH}?product=${encodeURIComponent(name)}`}
+              className="group flex items-center gap-4 rounded-xl bg-white hover:bg-slate-100 hover:-translate-y-1 hover:shadow-md transition-all duration-300 ease-out px-6 py-4 text-left animate-flip-horizontal animate-duration-1000 animate-fill-mode-both shadow-sm"
             >
               <Icon
                 className="shrink-0 w-6 h-6 text-[#14678d] transition-transform duration-300 ease-out group-hover:scale-110"

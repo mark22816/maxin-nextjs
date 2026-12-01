@@ -80,6 +80,12 @@ export default function LifeMutualFunds() {
         return () => document.removeEventListener("mousedown", handleClickOutside);
     }, []);
 
+    // Pre-check the product passed from the links page (?product=...)
+    useEffect(() => {
+        const p = new URLSearchParams(window.location.search).get("product");
+        if (p && PRODUCTS.includes(p)) setProducts([p]);
+    }, []);
+
     const today = new Date().toISOString().split("T")[0];
 
     const toggleProduct = (name) => {
@@ -467,6 +473,12 @@ export default function LifeMutualFunds() {
                                             collection and use of my personal data by MAXIN, as outlined in their{" "}
                                             <Link
                                                 href="/privacy-policy"
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                onClick={() => {
+                                                    setAgreed(true);
+                                                    setErrors((er) => ({ ...er, agreed: undefined }));
+                                                }}
                                                 className="text-[#1d688b] underline hover:text-[#012289]"
                                             >
                                                 Privacy Policy
