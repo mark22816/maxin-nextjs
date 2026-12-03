@@ -1,10 +1,9 @@
-
-@import url( "https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" );
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
 @import "tailwindcss";
 
-
-
 @theme {
+  --color-maxin-blue: #012289;
+  --color-maxin-cyan: #1a9cc4;
   --animate-flip-horizontal: flip-horizontal 1s both;
 }
 
@@ -17,8 +16,6 @@
     transform: rotateY(0deg);
     opacity: 1;
   }
-
-  
 }
 
 @keyframes marquee {
@@ -29,12 +26,6 @@
     transform: translateX(-50%);
   }
 }
-:root {
-  --color-maxin-blue: #012289;
-  --color-maxin-cyan: #1a9cc4;
-}
-
-
 
 body {
   background: var(--background);
