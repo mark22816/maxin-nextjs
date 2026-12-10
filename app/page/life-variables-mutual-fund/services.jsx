@@ -5,7 +5,7 @@ import { Heart, Users, ShieldPlus, TrendingUp, GraduationCap, HandCoins } from "
 import Container from "../../../Layout/container";
 
 // URL of the Get Quote page (app/PAGES/get-quote/index/page.jsx)
-const FORM_PATH = "/PAGES/get-quote/index";
+const FORM_PATH = "/page/get-quote/index";
 
 // `name` must match the strings in PRODUCTS in the form file exactly
 const products = [

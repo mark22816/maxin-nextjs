@@ -1,34 +1,16 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Container from "../../../Layout/container";
 import Offices from "../../../components/map";
 import MesssageUs from "../../../components/messageus";
+import { supabase } from "../../../lib/supabase";
 
-
-
-
-const careers = [
-  {
-    title: "Manager",
-    image: "/images/careers/manager.jpg",
-    positions: 0,
-  },
-  {
-    title: "Financial Advisor",
-    image: "/images/careers/Advisors.jpg",
-    positions: 0,
-  },
-  {
-    title: "Staff Member",
-    image: "/images/careers/staffs.jpg",
-    positions: 0,
-  },
-];
+const FALLBACK_IMAGE = "/images/careers/staffs.jpg";
 
 const culture = [
-
-    {
+  {
     title: "We take care of our team members!",
     image: "/images/activity/take-care.jpg",
     description:
@@ -46,18 +28,40 @@ const culture = [
     description:
       "At MAXIN, we believe that continuous learning drives personal and professional growth. We encourage our team to participate in seminars, training sessions, and industry events that broaden their knowledge, enhance their skills, and keep them updated with the latest industry developments. We invest in learning because better knowledge leads to better service!",
   },
-
   {
     title: "Sharing the joy of giving!",
     image: "/images/activity/sharing-gift.png",
     description:
       "MAXIN joyfully celebrates the Christmas season with its team, embracing the spirit of gratitude, generosity, and togetherness. Beyond the workplace, MAXIN extends the joy of the season to the community through meaningful acts of kindness and giving. It is a celebration of shared blessings, stronger connections, and the importance of making a positive difference in the lives of others.",
   },
-
-  
 ];
 
 export default function Hero() {
+  const [careers, setCareers] = useState([]);
+  const [loadingJobs, setLoadingJobs] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const loadJobs = async () => {
+      const { data, error } = await supabase
+        .from("job_postings")
+        .select("id, title, image, positions")
+        .eq("is_active", true)
+        .order("created_at", { ascending: true });
+
+      if (cancelled) return;
+      if (error) console.error(error.message);
+      setCareers(data ?? []);
+      setLoadingJobs(false);
+    };
+
+    loadJobs();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   return (
     <>
       <section className="relative min-h-[60vh] w-full overflow-hidden">
@@ -66,7 +70,7 @@ export default function Hero() {
           role="img"
           aria-label="Machica Group building"
           className="absolute inset-0 bg-cover bg-center bg-no-repeat md:bg-fixed"
-          style={{ backgroundImage: "url('/images/MachicaBuilding.png')" }} 
+          style={{ backgroundImage: "url('/images/MachicaBuilding.png')" }}
         />
 
         {/* Dark overlay */}
@@ -87,9 +91,6 @@ export default function Hero() {
           <div className="grid w-full items-start sm:items-center gap-12 lg:grid-cols-2 pt-20 sm:pt-20">
             {/* Content: centered on small/md, left-aligned on lg+ */}
             <div className="mx-auto lg:mx-0 max-w-3xl text-center lg:text-left pt-20 pb-10">
-             
-              
-
               {/* Heading */}
               <h1 className="text-4xl sm:text-5xl font-semibold text-white pb-3 ">
                 A New Generation of Insurance Leaders
@@ -97,14 +98,13 @@ export default function Hero() {
 
               {/* Description */}
               <p className="mx-auto lg:mx-0 mb-8 max-w-2xl text-base leading-8 text-white sm:text-[18px] ">
-               At MAXIN, we bring together young, ambitious, and driven professionals who are passionate about 
-               making a difference in the insurance industry. We foster a culture of growth, teamwork, and excellence,
-               empowering our people to develop their potential while helping individuals, families, and businesses
-               secure a better future.
+                At MAXIN, we bring together young, ambitious, and driven professionals who are passionate about
+                making a difference in the insurance industry. We foster a culture of growth, teamwork, and excellence,
+                empowering our people to develop their potential while helping individuals, families, and businesses
+                secure a better future.
                 <span>
                   <br />
                 </span>
-
               </p>
             </div>
 
@@ -121,41 +121,48 @@ export default function Hero() {
             </div>
           </div>
         </Container>
-        
       </section>
 
       {/* Careers */}
       <section className="w-full bg-white py-16 sm:py-28">
         <Container>
-          <div className="grid gap-4 md:grid-cols-3">
-            {careers.map((career) => (
-              <div
-                key={career.title}
-                className="overflow-hidden rounded-md bg-white shadow-[0_4px_16px_rgba(0,0,0,0.15)]"
-              >
-                {/* Card image */}
-                <div className="relative h-[200px] w-full">
-                  <Image
-                    src={career.image}
-                    alt={career.title}
-                    fill
-                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover"
-                  />
-                </div>
+          {loadingJobs ? (
+            <p className="text-center text-gray-500">Loading openings...</p>
+          ) : careers.length === 0 ? (
+            <p className="text-center text-gray-500">
+              There are no open positions at the moment. Please check back soon.
+            </p>
+          ) : (
+            <div className="grid gap-4 md:grid-cols-3">
+              {careers.map((career) => (
+                <div
+                  key={career.id}
+                  className="overflow-hidden rounded-md bg-white shadow-[0_4px_16px_rgba(0,0,0,0.15)]"
+                >
+                  {/* Card image */}
+                  <div className="relative h-[200px] w-full">
+                    <Image
+                      src={career.image || FALLBACK_IMAGE}
+                      alt={career.title}
+                      fill
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
 
-                {/* Card body */}
-                <div className="px-4 pb-4 pt-4">
-                  <h3 className="text-[15px] font-semibold text-[#1a9cc4]">
-                    {career.title}
-                  </h3>
-                  <p className="mt-8 text-[15px] text-gray-800">
-                    Positions: {career.positions}
-                  </p>
+                  {/* Card body */}
+                  <div className="px-4 pb-4 pt-4">
+                    <h3 className="text-[15px] font-semibold text-[#1a9cc4]">
+                      {career.title}
+                    </h3>
+                    <p className="mt-8 text-[15px] text-gray-800">
+                      Positions: {career.positions}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </Container>
       </section>
 
@@ -170,7 +177,6 @@ export default function Hero() {
                 Experience the MAXIN Culture
               </h2>
             </div>
-           
           </div>
 
           {/* Cards */}
@@ -197,10 +203,8 @@ export default function Hero() {
           </div>
         </Container>
       </section>
-      
-      <MesssageUs/>
 
-    
+      <MesssageUs />
     </>
   );
 }

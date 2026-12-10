@@ -95,7 +95,7 @@ export default function Hero1() {
 
             <div className="flex flex-col sm:flex-row items-center lg:justify-start justify-center gap-4 mb-10">
               <Link
-                href="/PAGES/get-quote/index"
+                href="/page/get-quote/index"
                 className="group w-full sm:w-auto px-7 py-4 rounded-xl bg-[#002288] text-white font-semibold shadow-lg shadow-blue-900/20 hover:bg-[#1a9cc4] hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2"
               >
                 <span>Get a Quote</span>

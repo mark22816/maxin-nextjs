@@ -44,7 +44,7 @@ export default function AdminLogin() {
       }
 
       console.log("Signed in:", data.session?.user?.email);
-      window.location.href = "/PAGES/admin";
+      window.location.href = "/page/admin";
     } catch (err) {
       setError(err.message || "Something went wrong.");
       setLoading(false);

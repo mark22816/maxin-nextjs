@@ -9,8 +9,18 @@ export default function Hero() {
       {/* Dark overlay */}
       <div className="absolute inset-0 bg-[#012289]/85" />
 
+      {/* Grid lines */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, rgba(255,255,255,0.10) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.10) 1px, transparent 1px)",
+          backgroundSize: "48px 34px",
+        }}
+      />
+
       {/* Soft glow effects */}
-      <div className="absolute -top-20 -left-20 h-72 w-72 rounded-full bg-cyan-400/10 blur-3xl" />
+      <div className="absolute -top-20 -left-20 h-72 w-72 rounded-full bg-gray-400/10 blur-3xl" />
       <div className="absolute -bottom-20 -right-20 h-96 w-96 rounded-full bg-blue-400/10 blur-3xl" />
 
       <Container className="relative z-10 flex min-h-[70vh] w-full items-center">

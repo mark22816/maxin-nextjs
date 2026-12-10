@@ -1,8 +1,10 @@
 "use client";
 
 import CaptchaModal from "../components/capcha";
+import SuccessModal from "../components/success_message";
+import { appointmentForm } from "../lib/submitInsuranceform";
 import { useRef, useState } from "react";
-import { Calendar, CheckCircle2, Loader2, Video, Building2 } from "lucide-react";
+import { Calendar, Loader2, Video, Building2 } from "lucide-react";
 
 const baseInput =
   "w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#012289] focus:outline-none focus:ring-1 focus:ring-[#012289]";
@@ -29,13 +31,13 @@ function PhFlag() {
 export default function AppointmentSection() {
   const [meetingType, setMeetingType] = useState("online");
   const [errors, setErrors] = useState({});
-  const [formError, setFormError] = useState("");
-  const [submitted, setSubmitted] = useState(false);
   const [formKey, setFormKey] = useState(0);
 
+  const [submitting, setSubmitting] = useState(false);
   const [showCaptcha, setShowCaptcha] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
   const [captchaError, setCaptchaError] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [captchaAttempt, setCaptchaAttempt] = useState(0);
   const pendingData = useRef(null);
 
   // Local date (not UTC) so Philippine users can't pick yesterday
@@ -53,7 +55,7 @@ export default function AppointmentSection() {
     return e;
   };
 
-  // Step 1: validate, then open the captcha
+  // Form is valid -> open the captcha
   const handleSubmit = (event) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
@@ -72,7 +74,6 @@ export default function AppointmentSection() {
 
     const found = validate(data);
     setErrors(found);
-    setFormError("");
     if (Object.keys(found).length > 0) return;
 
     pendingData.current = data;
@@ -80,42 +81,62 @@ export default function AppointmentSection() {
     setShowCaptcha(true);
   };
 
-  // Step 2: captcha solved, send the form with the token
+  // Captcha passed -> insert into Supabase
   const handleToken = async (token) => {
-    if (!pendingData.current) return;
-    setBusy(true);
-    setCaptchaError("");
-    try {
-      // TODO: send { ...pendingData.current, token } to your backend here
-      // (verify the token server-side before saving)
-      await new Promise((resolve) => setTimeout(resolve, 800));
-      setShowCaptcha(false);
-      setSubmitted(true);
-      pendingData.current = null;
-    } catch {
-      setCaptchaError("Verification failed. Please try again.");
-    } finally {
-      setBusy(false);
-    }
-  };
+    if (submitting || !pendingData.current) return;
 
-  const handleBookAnother = () => {
-    setSubmitted(false);
-    setMeetingType("online");
-    setErrors({});
-    setFormError("");
+    setSubmitting(true);
     setCaptchaError("");
-    pendingData.current = null;
-    setFormKey((prev) => prev + 1);
+
+    const d = pendingData.current;
+    const fd = new FormData();
+    fd.set("meetingType", d.meetingType);
+    fd.set("fullName", d.fullName);
+    fd.set("phone", d.phone);
+    fd.set("email", d.email);
+    fd.set("service", d.service);
+    fd.set("address", d.address);
+    fd.set("businessName", d.businessName);
+    fd.set("date", d.date);
+    fd.set("notes", d.notes);
+
+    const { error } = await appointmentForm(fd);
+
+    if (error) {
+      console.error(error.message);
+      setCaptchaError("Something went wrong. Please try again.");
+      // Tokens are single-use, so remount the modal for a fresh widget
+      setCaptchaAttempt((n) => n + 1);
+    } else {
+      pendingData.current = null;
+      setMeetingType("online");
+      setErrors({});
+      setFormKey((prev) => prev + 1); // clears the form
+      setShowCaptcha(false);
+      setShowSuccess(true);
+    }
+
+    setSubmitting(false);
   };
 
   return (
     <>
       <section
         aria-labelledby="appointment-heading"
-        className="min-h-[60vh] bg-[#012289] py-16 sm:py-20"
+        className="relative min-h-[60vh] overflow-hidden bg-[#012289] py-16 sm:py-20"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Grid lines */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(255,255,255,0.15) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.15) 1px, transparent 1px)",
+            backgroundSize: "48px 34px",
+          }}
+        />
+
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             {/* Left Column: Heading & Copy */}
             <div className="text-left lg:col-span-5">
@@ -159,275 +180,247 @@ export default function AppointmentSection() {
             {/* Right Column: Appointment Form Card */}
             <div className="lg:col-span-7">
               <div className="rounded-2xl bg-white p-6 shadow-xl sm:p-8 lg:p-10">
-                {submitted ? (
-                  <div className="py-10 text-center">
-                    <CheckCircle2 className="mx-auto mb-4 h-12 w-12 text-green-600" />
-                    <h3 className="text-xl font-bold text-gray-900">
-                      Appointment Request Sent
-                    </h3>
-                    <p className="mx-auto mt-2 max-w-md text-sm text-gray-600">
-                      Thank you! Our team will contact you shortly to confirm your
-                      appointment.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={handleBookAnother}
-                      className="mt-6 text-sm font-semibold text-[#012289] hover:underline"
-                    >
-                      Book another appointment
-                    </button>
-                  </div>
-                ) : (
-                  <form
-                    key={formKey}
-                    onSubmit={handleSubmit}
-                    noValidate
-                    className="space-y-5"
-                  >
-                    {formError && (
-                      <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-                        {formError}
-                      </div>
-                    )}
-
-                    {/* Meeting Mode Selector */}
-                    <div>
-                      <span className="block text-sm font-semibold text-gray-700">
-                        Meeting Type
-                      </span>
-                      <div className="mt-1.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                        <button
-                          type="button"
-                          onClick={() => setMeetingType("online")}
-                          className={`flex items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium transition-colors ${
-                            meetingType === "online"
-                              ? "border-[#012289] bg-[#012289]/5 text-[#012289]"
-                              : "border-gray-300 text-gray-600 hover:bg-gray-50"
-                          }`}
-                        >
-                          <Video className="h-4 w-4" />
-                          Online / Video Call
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setMeetingType("in-office")}
-                          className={`flex items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium transition-colors ${
-                            meetingType === "in-office"
-                              ? "border-[#012289] bg-[#012289]/5 text-[#012289]"
-                              : "border-gray-300 text-gray-600 hover:bg-gray-50"
-                          }`}
-                        >
-                          <Building2 className="h-4 w-4" />
-                          In-Office Visit
-                        </button>
-                      </div>
-                    </div>
-
-                    {/* Full Name & Mobile */}
-                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                      <div>
-                        <label
-                          htmlFor="fullName"
-                          className="block text-sm font-semibold text-gray-700"
-                        >
-                          Full Name *
-                        </label>
-                        <input
-                          type="text"
-                          id="fullName"
-                          name="fullName"
-                          placeholder="Juan Dela Cruz"
-                          className={inputClass}
-                        />
-                        {errors.fullName && (
-                          <p className="mt-1 text-xs text-red-600">{errors.fullName}</p>
-                        )}
-                      </div>
-
-                      <div>
-                        <label
-                          htmlFor="phone"
-                          className="block text-sm font-semibold text-gray-700"
-                        >
-                          Mobile Number *
-                        </label>
-                        <div className="relative mt-1.5">
-                          <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center gap-2.5">
-                            <PhFlag />
-                            <span className="h-5 w-px bg-gray-300" aria-hidden="true" />
-                          </span>
-                          <input
-                            type="tel"
-                            id="phone"
-                            name="phone"
-                            placeholder="+63 9XX XXX XXXX"
-                            className={`${baseInput} pl-[3.75rem]`}
-                          />
-                        </div>
-                        {errors.phone && (
-                          <p className="mt-1 text-xs text-red-600">{errors.phone}</p>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Email & Service */}
-                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                      <div>
-                        <label
-                          htmlFor="email"
-                          className="block text-sm font-semibold text-gray-700"
-                        >
-                          Email Address *
-                        </label>
-                        <input
-                          type="email"
-                          id="email"
-                          name="email"
-                          placeholder="you@example.com"
-                          className={inputClass}
-                        />
-                        {errors.email && (
-                          <p className="mt-1 text-xs text-red-600">{errors.email}</p>
-                        )}
-                      </div>
-
-                      <div>
-                        <label
-                          htmlFor="service"
-                          className="block text-sm font-semibold text-gray-700"
-                        >
-                          Purpose / Service *
-                        </label>
-                        <select
-                          id="service"
-                          name="service"
-                          defaultValue=""
-                          className={`${inputClass} bg-white`}
-                        >
-                          <option value="">Select a service</option>
-                          <option value="consultation">General Consultation</option>
-                          <option value="quote">Request a Quote</option>
-                          <option value="inquiry">Product / Policy Inquiry</option>
-                          <option value="support">Client Support</option>
-                        </select>
-                        {errors.service && (
-                          <p className="mt-1 text-xs text-red-600">{errors.service}</p>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Address & Business Name */}
-                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                      <div>
-                        <label
-                          htmlFor="address"
-                          className="block text-sm font-semibold text-gray-700"
-                        >
-                          Address
-                        </label>
-                        <input
-                          type="text"
-                          id="address"
-                          name="address"
-                          placeholder="Street, City, Province"
-                          className={inputClass}
-                        />
-                      </div>
-
-                      <div>
-                        <label
-                          htmlFor="businessName"
-                          className="block text-sm font-semibold text-gray-700"
-                        >
-                          Business Name
-                        </label>
-                        <input
-                          type="text"
-                          id="businessName"
-                          name="businessName"
-                          placeholder="Your company name"
-                          className={inputClass}
-                        />
-                      </div>
-                    </div>
-
-                    {/* Preferred Date */}
-                    <div>
-                      <label
-                        htmlFor="date"
-                        className="flex items-center gap-1.5 text-sm font-semibold text-gray-700"
+                <form
+                  key={formKey}
+                  onSubmit={handleSubmit}
+                  noValidate
+                  className="space-y-5"
+                >
+                  {/* Meeting Mode Selector */}
+                  <div>
+                    <span className="block text-sm font-semibold text-gray-700">
+                      Meeting Type
+                    </span>
+                    <div className="mt-1.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      <button
+                        type="button"
+                        onClick={() => setMeetingType("online")}
+                        className={`flex items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium transition-colors ${
+                          meetingType === "online"
+                            ? "border-[#012289] bg-[#012289]/5 text-[#012289]"
+                            : "border-gray-300 text-gray-600 hover:bg-gray-50"
+                        }`}
                       >
-                        <Calendar className="h-4 w-4 text-gray-400" />
-                        Preferred Date *
-                      </label>
-                      <input
-                        type="date"
-                        id="date"
-                        name="date"
-                        min={today}
-                        className={inputClass}
-                      />
-                      {errors.date && (
-                        <p className="mt-1 text-xs text-red-600">{errors.date}</p>
-                      )}
+                        <Video className="h-4 w-4" />
+                        Online / Video Call
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setMeetingType("in-office")}
+                        className={`flex items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium transition-colors ${
+                          meetingType === "in-office"
+                            ? "border-[#012289] bg-[#012289]/5 text-[#012289]"
+                            : "border-gray-300 text-gray-600 hover:bg-gray-50"
+                        }`}
+                      >
+                        <Building2 className="h-4 w-4" />
+                        In-Office Visit
+                      </button>
                     </div>
+                  </div>
 
-                    {/* Notes */}
+                  {/* Full Name & Mobile */}
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
                       <label
-                        htmlFor="notes"
+                        htmlFor="fullName"
                         className="block text-sm font-semibold text-gray-700"
                       >
-                        Additional Notes{" "}
-                        <span className="font-normal text-gray-400">(Optional)</span>
+                        Full Name *
                       </label>
-                      <textarea
-                        id="notes"
-                        name="notes"
-                        rows={3}
-                        placeholder="Share any details or questions ahead of our meeting..."
+                      <input
+                        type="text"
+                        id="fullName"
+                        name="fullName"
+                        placeholder="Juan Dela Cruz"
+                        className={inputClass}
+                      />
+                      {errors.fullName && (
+                        <p className="mt-1 text-xs text-red-600">{errors.fullName}</p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="phone"
+                        className="block text-sm font-semibold text-gray-700"
+                      >
+                        Mobile Number *
+                      </label>
+                      <div className="relative mt-1.5">
+                        <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center gap-2.5">
+                          <PhFlag />
+                          <span className="h-5 w-px bg-gray-300" aria-hidden="true" />
+                        </span>
+                        <input
+                          type="tel"
+                          id="phone"
+                          name="phone"
+                          placeholder="+63 9XX XXX XXXX"
+                          className={`${baseInput} pl-[3.75rem]`}
+                        />
+                      </div>
+                      {errors.phone && (
+                        <p className="mt-1 text-xs text-red-600">{errors.phone}</p>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Email & Service */}
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor="email"
+                        className="block text-sm font-semibold text-gray-700"
+                      >
+                        Email Address *
+                      </label>
+                      <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="you@example.com"
+                        className={inputClass}
+                      />
+                      {errors.email && (
+                        <p className="mt-1 text-xs text-red-600">{errors.email}</p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="service"
+                        className="block text-sm font-semibold text-gray-700"
+                      >
+                        Purpose / Service *
+                      </label>
+                      <select
+                        id="service"
+                        name="service"
+                        defaultValue=""
+                        className={`${inputClass} bg-white`}
+                      >
+                        <option value="">Select a service</option>
+                        <option value="consultation">General Consultation</option>
+                        <option value="quote">Request a Quote</option>
+                        <option value="inquiry">Product / Policy Inquiry</option>
+                        <option value="support">Client Support</option>
+                      </select>
+                      {errors.service && (
+                        <p className="mt-1 text-xs text-red-600">{errors.service}</p>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Address & Business Name */}
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor="address"
+                        className="block text-sm font-semibold text-gray-700"
+                      >
+                        Address
+                      </label>
+                      <input
+                        type="text"
+                        id="address"
+                        name="address"
+                        placeholder="Street, City, Province"
                         className={inputClass}
                       />
                     </div>
 
-                    {/* Terms & Conditions */}
                     <div>
-                      <label className="flex items-start gap-3 text-sm leading-relaxed text-gray-800">
-                        <input
-                          type="checkbox"
-                          name="agreed"
-                          className="mt-1 h-4 w-4 shrink-0 accent-[#14678d]"
-                        />
-                        <span>
-                          By clicking the Submit button, I acknowledge that I have
-                          read and agree to the collection and use of my personal
-                          data by MAXIN, as outlined in its Privacy Policy.
-                        </span>
+                      <label
+                        htmlFor="businessName"
+                        className="block text-sm font-semibold text-gray-700"
+                      >
+                        Business Name
                       </label>
-                      {errors.agreed && (
-                        <p className="mt-1 text-xs text-red-600">{errors.agreed}</p>
-                      )}
-
-                     
+                      <input
+                        type="text"
+                        id="businessName"
+                        name="businessName"
+                        placeholder="Your company name"
+                        className={inputClass}
+                      />
                     </div>
+                  </div>
 
-                    {/* Submit Button */}
-                    <button
-                      type="submit"
-                      disabled={busy}
-                      className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#012289] px-5 py-3 text-sm font-bold uppercase tracking-wide text-white shadow-sm transition-colors hover:bg-[#011a6b] focus:outline-none focus:ring-2 focus:ring-[#012289] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
+                  {/* Preferred Date */}
+                  <div>
+                    <label
+                      htmlFor="date"
+                      className="flex items-center gap-1.5 text-sm font-semibold text-gray-700"
                     >
-                      {busy ? (
-                        <>
-                          <Loader2 className="h-4 w-4 animate-spin" />
-                          Submitting...
-                        </>
-                      ) : (
-                        "Confirm Appointment"
-                      )}
-                    </button>
-                  </form>
-                )}
+                      <Calendar className="h-4 w-4 text-gray-400" />
+                      Preferred Date *
+                    </label>
+                    <input
+                      type="date"
+                      id="date"
+                      name="date"
+                      min={today}
+                      className={inputClass}
+                    />
+                    {errors.date && (
+                      <p className="mt-1 text-xs text-red-600">{errors.date}</p>
+                    )}
+                  </div>
+
+                  {/* Notes */}
+                  <div>
+                    <label
+                      htmlFor="notes"
+                      className="block text-sm font-semibold text-gray-700"
+                    >
+                      Additional Notes{" "}
+                      <span className="font-normal text-gray-400">(Optional)</span>
+                    </label>
+                    <textarea
+                      id="notes"
+                      name="notes"
+                      rows={3}
+                      placeholder="Share any details or questions ahead of our meeting..."
+                      className={inputClass}
+                    />
+                  </div>
+
+                  {/* Terms & Conditions */}
+                  <div>
+                    <label className="flex items-start gap-3 text-sm leading-relaxed text-gray-800">
+                      <input
+                        type="checkbox"
+                        name="agreed"
+                        className="mt-1 h-4 w-4 shrink-0 accent-[#14678d]"
+                      />
+                      <span>
+                        By clicking the Submit button, I acknowledge that I have
+                        read and agree to the collection and use of my personal
+                        data by MAXIN, as outlined in its Privacy Policy.
+                      </span>
+                    </label>
+                    {errors.agreed && (
+                      <p className="mt-1 text-xs text-red-600">{errors.agreed}</p>
+                    )}
+                  </div>
+
+                  {/* Submit Button */}
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#012289] px-5 py-3 text-sm font-bold uppercase tracking-wide text-white shadow-sm transition-colors hover:bg-[#011a6b] focus:outline-none focus:ring-2 focus:ring-[#012289] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
+                  >
+                    {submitting ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        Submitting...
+                      </>
+                    ) : (
+                      "Confirm Appointment"
+                    )}
+                  </button>
+                </form>
               </div>
             </div>
           </div>
@@ -436,12 +429,15 @@ export default function AppointmentSection() {
 
       {showCaptcha && (
         <CaptchaModal
+          key={captchaAttempt}
           onToken={handleToken}
           onClose={() => setShowCaptcha(false)}
-          busy={busy}
+          busy={submitting}
           error={captchaError}
         />
       )}
+
+      {showSuccess && <SuccessModal onClose={() => setShowSuccess(false)} />}
     </>
   );
 }

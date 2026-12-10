@@ -58,7 +58,7 @@ function ProductRow({ image, title, description, reverse }) {
         }`}
       >
         <h3 className="text-[18px] sm:text-[20px] font-bold text-[#1a6fa0] mb-4 leading-tight">{title}</h3>
-        <p className="text-[14px] sm:text-[16px] text-left text-gray-500 mb-6 leading-6 sm:leading-7">{description}</p>
+        <p className="text-[16px] sm:text-[18px] text-left text-gray-500 mb-6 leading-6 sm:leading-7">{description}</p>
       </div>
     </div>
   );

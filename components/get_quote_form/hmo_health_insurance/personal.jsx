@@ -12,7 +12,7 @@ function Field({ id, label, children }) {
   return (
     <div>
       <label htmlFor={id} className={labelClass}>
-        {label}s
+        {label}
       </label>
       {children}
     </div>

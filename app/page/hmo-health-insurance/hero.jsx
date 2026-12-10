@@ -24,20 +24,25 @@ export default function Hero() {
         priority
         className="object-cover object-center"
       />
+      
 
       {/* Dark overlay */}
       <div className="absolute inset-0 bg- bg-[#012289]/85" />
+      {/* Grid lines */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, rgba(255,255,255,0.10) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.10) 1px, transparent 1px)",
+          backgroundSize: "48px 34px",
+        }}
+      />
 
       {/* Decorative Glow */}
       <div className="absolute -left-32 top-20 h-80 w-80 rounded-full bg-cyan-400/10 blur-[100px]" />
       <div className="absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-blue-300/10 blur-[120px]" />
 
-      {/* Decorative Lines */}
-      <div className="absolute right-0 top-0 hidden h-full w-[35%] overflow-hidden lg:block">
-        <div className="absolute right-[-120px] top-[20%] h-[500px] w-[500px] rounded-full border border-white/10" />
-        <div className="absolute right-[-80px] top-[25%] h-[400px] w-[400px] rounded-full border border-white/10" />
-        <div className="absolute right-[-40px] top-[30%] h-[300px] w-[300px] rounded-full border border-white/10" />
-      </div>
+    
 
       <Container className="relative z-10 flex min-h-[70vh] w-full items-center">
          <div className="grid w-full grid-cols-1  justify-center justify-items-center gap-10 pt-20 sm:pt-22 text-center lg:justify-items-start lg:text-left">

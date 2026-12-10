@@ -1,5 +1,5 @@
 
-import  HomeComponent from "./PAGES/insurance-investment/page"
+import  HomeComponent from "./page/insurance-investment/page"
 
 
 export default function Home() {

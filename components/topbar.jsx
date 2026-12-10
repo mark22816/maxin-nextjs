@@ -10,7 +10,7 @@ export default function TopBar() {
       <Container>
         <div className="flex items-center justify-end gap-6 h-9">
           <Link
-            href="/PAGES/career"
+            href="/page/career"
             className="flex items-center gap-1.5 text-white hover:text-gray-300 font-semibold text-xs sm:text-sm transition-colors"
           >
             <Briefcase  className="w-4 h-4" strokeWidth={2} />
@@ -18,7 +18,7 @@ export default function TopBar() {
           </Link>
 
           <Link
-            href="/PAGES/contact-us"
+            href="/page/contact-us"
             className="flex items-center gap-1.5 text-white hover:text-gray-300 font-semibold text-xs sm:text-sm transition-colors"
           >
             <Headset className="w-4 h-4" strokeWidth={2} />

@@ -31,7 +31,7 @@ export default function AuthGuard({ children }) {
           setError(error.message);
           return;
         }
-        if (!data.session) router.replace("/PAGES/admin/login");
+        if (!data.session) router.replace("/page/admin/login");
         else setReady(true);
       })
       .catch((err) => {
@@ -41,7 +41,7 @@ export default function AuthGuard({ children }) {
       });
 
     const { data: listener } = supabase.auth.onAuthStateChange((_e, session) => {
-      if (!session) router.replace("/PAGES/admin/login");
+      if (!session) router.replace("/page/admin/login");
     });
 
     return () => {

@@ -4,9 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const LINKS = [
-  { label: "Quote Requests", href: "/PAGES/admin" },
-  { label: "Messages", href: "/PAGES/admin/messages" },
-  { label: "Appointments", href: "/PAGES/admin/appointments" },
+  { label: "Quote Requests", href: "/page/admin" },
+  { label: "Messages", href: "/page/admin/messages" },
+  { label: "Appointments", href: "/page/admin/appointments" },
+  { label: "Job Postings", href: "/page/admin/job-posting" },
 ];
 
 // Links row shown under the top bar on phones and tablets

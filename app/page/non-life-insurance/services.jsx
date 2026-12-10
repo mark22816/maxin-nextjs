@@ -5,7 +5,7 @@ import { Flame, Car, Plane, Accessibility, Ship, Handshake, HandCoins, HardHat, 
 import Container from "../../../Layout/container";
 
 // URL of the Get Quote page
-const FORM_PATH = "/PAGES/get-quote/index";
+const FORM_PATH = "/page/get-quote/index";
 
 // `name` must match the names in PRODUCTS in the non-life page exactly
 const products = [

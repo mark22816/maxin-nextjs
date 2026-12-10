@@ -35,7 +35,7 @@ export default function Navbar() {
                     <div className="hidden md:flex items-center space-x-6 lg:space-x-8">
 
                         <div className="relative">
-                            <Link href="/PAGES/insurance-investment" className="flex items-center gap-1 text-[#012289] hover:text-[#0056b3] font-bold text-sm lg:text-base">
+                            <Link href="/page/insurance-investment" className="flex items-center gap-1 text-[#012289] hover:text-[#0056b3] font-bold text-sm lg:text-base">
                                 HOME
                             </Link>
                         </div>
@@ -62,21 +62,21 @@ export default function Navbar() {
                                 `}
                             >
                                 <div className="bg-white shadow-xl rounded-lg overflow-hidden">
-                                    <Link href="/PAGES/life-variables-mutual-fund" className="block px-5 py-3 font-bold text-base text-[#012289] hover:bg-[#0056b3] hover:text-white">
+                                    <Link href="/page/life-variables-mutual-fund" className="block px-5 py-3 font-bold text-base text-[#012289] hover:bg-[#0056b3] hover:text-white">
                                         Life, Variable Life & Mutual Funds
                                     </Link>
-                                    <Link href="/PAGES/non-lifeInsurance" className="block px-5 py-3 font-bold text-base text-[#012289] hover:bg-[#0056b3] hover:text-white">
+                                    <Link href="/page/non-life-insurance" className="block px-5 py-3 font-bold text-base text-[#012289] hover:bg-[#0056b3] hover:text-white">
                                         Non-Life Insurance
                                     </Link>
-                                    <Link href="/PAGES/hmo-health-insurance" className="block px-5 py-3 font-bold text-base text-[#012289] hover:bg-[#0056b3] hover:text-white">
+                                    <Link href="/page/hmo-health-insurance" className="block px-5 py-3 font-bold text-base text-[#012289] hover:bg-[#0056b3] hover:text-white">
                                         HMO / Health Insurance
                                     </Link>
                                 </div>
                             </div>
                         </div>
 
-                        <Link href="/PAGES/get-quote/index" className="text-[#012289] hover:text-[#0056b3] font-bold text-sm lg:text-base">GET QUOTE</Link>
-                        <Link href="/PAGES/claims/index" className="text-[#012289] hover:text-[#0056b3] font-bold text-sm lg:text-base">CLAIMS</Link>
+                        <Link href="/page/get-quote/index" className="text-[#012289] hover:text-[#0056b3] font-bold text-sm lg:text-base">GET QUOTE</Link>
+                        <Link href="/page/claims/index" className="text-[#012289] hover:text-[#0056b3] font-bold text-sm lg:text-base">CLAIMS</Link>
 
                         {/* About Us dropdown */}
                         <div
@@ -100,14 +100,14 @@ export default function Navbar() {
                                 `}
                             >
                                 <div className="bg-white shadow-xl rounded-lg overflow-hidden">
-                                    <Link href="/PAGES/about/about-us" className="block px-5 py-3 font-bold text-base text-[#012289] hover:bg-[#0056b3] hover:text-white">
+                                    <Link href="/page/about/about-us" className="block px-5 py-3 font-bold text-base text-[#012289] hover:bg-[#0056b3] hover:text-white">
                                         About Us
                                     </Link>
-                                    <Link href="/PAGES/about/meet-our-team" className="block px-5 py-3 font-bold text-base text-[#012289] hover:bg-[#0056b3] hover:text-white">
+                                    <Link href="/page/about/meet-our-team" className="block px-5 py-3 font-bold text-base text-[#012289] hover:bg-[#0056b3] hover:text-white">
                                         Meet Our Team
                                     </Link>
                                    
-                                    <Link href="/PAGES/about/corporate-events" className="block px-5 py-3 font-bold text-base text-[#012289] hover:bg-[#0056b3] hover:text-white">
+                                    <Link href="/page/about/corporate-events" className="block px-5 py-3 font-bold text-base text-[#012289] hover:bg-[#0056b3] hover:text-white">
                                        Corporate Events
                                     </Link>
                                 </div>
@@ -137,7 +137,7 @@ export default function Navbar() {
                     <div className="px-6 py-4 sm:py-6 space-y-3 sm:space-y-4">
 
                         <Link
-                            href="/PAGES/insurance-investment"
+                            href="/page/insurance-investment"
                             onClick={() => setMobileMenuIsOpen(false)}
                             className="block text-[#012289] hover:text-[#0056b3] font-bold text-sm"
                         >
@@ -157,21 +157,21 @@ export default function Navbar() {
                                     <Link href="/PAGES/life-variables-mutual-fund" onClick={() => setMobileMenuIsOpen(false)} className="block font-bold py-2 pl-3 text-[#012289] hover:bg-[#012289] hover:text-white text-sm">
                                         Life, Variable Life & Mutual Funds
                                     </Link>
-                                    <Link href="/PAGES/non-lifeInsurance" onClick={() => setMobileMenuIsOpen(false)} className="block font-bold py-2 pl-3 text-[#012289] hover:bg-[#012289] hover:text-white text-sm">
+                                    <Link href="/page/non-life-insurance" onClick={() => setMobileMenuIsOpen(false)} className="block font-bold py-2 pl-3 text-[#012289] hover:bg-[#012289] hover:text-white text-sm">
                                         Non-Life Insurance
                                     </Link>
-                                    <Link href="/PAGES/hmo-health-insurance" onClick={() => setMobileMenuIsOpen(false)} className="block font-bold py-2 pl-3 text-[#012289] hover:bg-[#012289] hover:text-white text-sm">
+                                    <Link href="/page/hmo-health-insurance" onClick={() => setMobileMenuIsOpen(false)} className="block font-bold py-2 pl-3 text-[#012289] hover:bg-[#012289] hover:text-white text-sm">
                                         HMO / Health Insurance
                                     </Link>
                                 </div>
                             )}
                         </div>  
 
-                        <Link href="/PAGES/get-quote/index" onClick={() => setMobileMenuIsOpen(false)} className="block text-[#012289] hover:text-[#0056b3] font-bold text-sm">
+                        <Link href="/page/get-quote/index" onClick={() => setMobileMenuIsOpen(false)} className="block text-[#012289] hover:text-[#0056b3] font-bold text-sm">
                             GET QUOTE
                         </Link>
 
-                        <Link href="/PAGES/claims/index" onClick={() => setMobileMenuIsOpen(false)} className="block text-[#012289] hover:text-[#0056b3] font-bold text-sm">
+                        <Link href="/page/claims/index" onClick={() => setMobileMenuIsOpen(false)} className="block text-[#012289] hover:text-[#0056b3] font-bold text-sm">
                             CLAIMS
                         </Link>
 
@@ -185,14 +185,14 @@ export default function Navbar() {
                             </button>
                             {openDropdown === 'about-mobile' && (
                                 <div className="pl-0 mt-2 space-y-2">
-                                    <Link href="/PAGES/about/about-us" onClick={() => setMobileMenuIsOpen(false)} className="block font-bold py-2 pl-3 text-[#012289] hover:bg-[#012289] hover:text-white text-sm">
+                                    <Link href="/page/about/about-us" onClick={() => setMobileMenuIsOpen(false)} className="block font-bold py-2 pl-3 text-[#012289] hover:bg-[#012289] hover:text-white text-sm">
                                         About Us
                                     </Link>
-                                    <Link href="/PAGES/about/meet-our-team" onClick={() => setMobileMenuIsOpen(false)} className="block font-bold py-2 pl-3 text-[#012289] hover:bg-[#012289] hover:text-white text-sm">
+                                    <Link href="/page/about/meet-our-team" onClick={() => setMobileMenuIsOpen(false)} className="block font-bold py-2 pl-3 text-[#012289] hover:bg-[#012289] hover:text-white text-sm">
                                         Meet Our Team
                                     </Link>
                                     
-                                    <Link href="/PAGES/about/corporate-events" onClick={() => setMobileMenuIsOpen(false)} className="block font-bold py-2 pl-3 text-[#012289] hover:bg-[#012289] hover:text-white text-sm">
+                                    <Link href="/page/about/corporate-events" onClick={() => setMobileMenuIsOpen(false)} className="block font-bold py-2 pl-3 text-[#012289] hover:bg-[#012289] hover:text-white text-sm">
                                         Corporate Events
                                     </Link>
                                 </div>
