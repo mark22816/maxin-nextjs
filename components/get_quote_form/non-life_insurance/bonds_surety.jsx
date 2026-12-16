@@ -1,10 +1,11 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import {BondSuretyForm } from "../../../lib/submitInsuranceform";
 import SuccessModal from "../../success_message";
 import CaptchaModal from "../../capcha";
 import useBirthdayAge from "../../../lib/userBirthdayAge";
 import RoundedSelect from "../../../components/rounded_select";
+import { notifyAdmin } from "../../../lib/notifyAdmin";
 
 
 const SEX_OPTIONS = ["Male", "Female"];
@@ -75,15 +76,17 @@ export default function BondSurety(){
         return;
       }
 
-      const { error } = await BondSuretyForm(
-        new FormData(formRef.current)
-      );
+      
+      const formData = new FormData(formRef.current);
+      const { error } = await BondSuretyForm(formData);
 
       if (error) {
         console.error(error.message, error.code, error.details, error.hint);
         setCaptchaError("Something went wrong. Please try again.");
         return;
       }
+      
+      await notifyAdmin(formData, "Bond and Surety");
 
       formRef.current.reset();
       resetAge();

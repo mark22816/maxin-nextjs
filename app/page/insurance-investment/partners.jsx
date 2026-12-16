@@ -27,6 +27,7 @@ const partners = [
   { src: "/images/AVEGA.png", alt: "Avega Logo" },
   { src: "/images/philcare.png", alt: "PhilCare Logo" },
   { src: "/images/IMS.png", alt: "IMS Logo" },
+  { src: "/images/pacific-cross.png", alt: "Pacific Cross Logo" },
   { src: "/images/Consulting.png", alt: "Machica Group Consulting Logo" },
   { src: "/images/pma.png", alt: "PMA Logo" },
   { src: "/images/RFP.webp", alt: "RFP Logo" },
@@ -37,12 +38,12 @@ const partners = [
 
 export default function ProductsAndPartners() {
   return (
-    <section className="relative w-full overflow-hidden bg-gray-100 py-14 md:py-20">
+    <section className="relative w-full overflow-hidden bg-gray-100 py-14 md:py-26">
       <Container>
         <div className="relative">
           {/* HEADER */}
           <div className="mx-auto mb-12 max-w-3xl text-center md:mb-16">
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#012289]">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#1a9cc4]">
               Our Trusted Partners
             </h2>
           </div>

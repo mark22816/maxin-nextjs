@@ -19,9 +19,6 @@ const slides = [
   IMAGES.image6,
   IMAGES.image7,
   IMAGES.image8,
-  IMAGES.image9,
-  IMAGES.image10,
-  IMAGES.image11,
 ].filter(Boolean);
 
 export default function Hero1() {
@@ -48,13 +45,13 @@ export default function Hero1() {
   }, []);
 
   return (
-    <section className="relative min-h-[90vh] overflow-hidden flex items-center pt-26 pb-16 lg:pt-28">
+    <section className="relative min-h-[90vh] overflow-hidden flex items-center mt-20 sm:mt-24  py-18 sm:py-30">
       {/* Background */}
       <div className="absolute inset-0 -z-10 bg-gradient-to-br from-white via-blue-50/40 to-cyan-50/30" />
 
-      {/* Mouse glow */}
+      {/* Mouse glow (desktop only) */}
       <div
-        className="pointer-events-none absolute inset-0 -z-10 opacity-70"
+        className="pointer-events-none absolute inset-0 -z-10 hidden opacity-70 lg:block"
         style={{
           background: `radial-gradient(
             500px circle at ${mousePosition.x}px ${mousePosition.y}px,
@@ -74,10 +71,10 @@ export default function Hero1() {
       </div>
 
       <Container className="relative w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-2 sm:pt-12 gap-12 xl:gap-20 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2  gap-10  items-center">
           {/* ================= LEFT CONTENT ================= */}
           <div className="text-center lg:text-left">
-            <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-[4.2rem] font-bold tracking-tight leading-[1.08] mb-6">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-5xl xl:text-6xl 2xl:text-[4.2rem] font-bold tracking-tight leading-[1.08] mb-6">
               <span className="block text-gray-900">Protect What</span>
 
               <span className="block bg-gradient-to-r from-[#002288] via-[#1a9cc4] to-cyan-500 bg-clip-text text-transparent">
@@ -112,8 +109,8 @@ export default function Hero1() {
             </div>
 
             <div className="flex flex-wrap justify-center lg:justify-start gap-x-8 gap-y-4 text-sm text-gray-500">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
+              <div className="flex items-center gap-2 text-left">
+                <div className="w-8 h-8 shrink-0 rounded-full bg-blue-100 flex items-center justify-center">
                   <ShieldCheck className="w-4 h-4 text-[#002288]" />
                 </div>
                 <div>
@@ -124,10 +121,10 @@ export default function Hero1() {
                 </div>
               </div>
 
-              <div className="hidden sm:block w-px h-10 bg-gray-200" />
+              <div className="hidden xl:block w-px h-10 bg-gray-200" />
 
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-cyan-100 flex items-center justify-center">
+              <div className="flex items-center gap-2 text-left">
+                <div className="w-8 h-8 shrink-0 rounded-full bg-cyan-100 flex items-center justify-center">
                   <Sparkles className="w-4 h-4 text-cyan-600" />
                 </div>
                 <div>
@@ -141,24 +138,39 @@ export default function Hero1() {
           {/* ================= RIGHT CAROUSEL ================= */}
           <div className="relative w-full">
             <div className="relative">
-              <div className="absolute -top-4 -right-4 w-full h-full rounded-[2rem] bg-blue-100/60 rotate-2" />
-              <div className="absolute -bottom-4 -left-4 w-full h-full rounded-[2rem] bg-cyan-100/50 -rotate-2" />
+              <div className="absolute -top-2 -right-2 sm:-top-4 sm:-right-4 w-full h-full bg-blue-100/60 rotate-2" />
+              <div className="absolute -bottom-2 -left-2 sm:-bottom-4 sm:-left-4 w-full h-full  bg-cyan-100/50 -rotate-2" />
 
-              {/* Size comes from the aspect ratio, so it scales with the screen width */}
-              <div className="relative w-full aspect-[4/3] lg:aspect-square overflow-hidden rounded-[2rem] shadow-2xl border border-white">
+              {/* Change aspect-[4/3] if your images use a different ratio */}
+              <div className="relative w-full aspect-[3/3] overflow-hidden  shadow-2xl border border-white bg-blue-50 rounded">
                 {slides.map((img, index) => (
-                  <Image
+                  <div
                     key={index}
-                    src={img}
-                    alt={`MAXIN insurance and investment slide ${index + 1}`}
-                    fill
-                    priority={index === 0}
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className={`object-cover object-center transition-opacity duration-[1200ms] ease-in-out ${
+                    className={`absolute inset-0 transition-opacity duration-[1200ms] ease-in-out ${
                       index === currentSlide ? "opacity-100" : "opacity-0"
                     }`}
                     style={{ zIndex: index === currentSlide ? 2 : 1 }}
-                  />
+                  >
+                    {/* Blurred fill: removes empty bands */}
+                    <Image
+                      src={img}
+                      alt=""
+                      aria-hidden="true"
+                      fill
+                      sizes="25vw"
+                      className="object-contain object-center scale-110 blur-2xl opacity-70 rounded"
+                    />
+
+                    {/* Full image, no cropping */}
+                    <Image
+                      src={img}
+                      alt={`MAXIN insurance and investment slide ${index + 1}`}
+                      fill
+                      priority={index === 0}
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-contain object-center p-2 sm:p-3 drop-shadow-xl rounded"
+                    />
+                  </div>
                 ))}
 
                 <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-[6] flex items-center gap-2 px-3 py-2 rounded-full bg-black/25 backdrop-blur-md">

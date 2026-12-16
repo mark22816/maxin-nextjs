@@ -73,7 +73,7 @@ export default function VideoCarousel() {
       <Container>
         {/* HEADER */}
         <div className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#012289] ">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#1a9cc4] ">
             Insured and Chill! 
           </h2>
           <p className="mt-3 text-base text-gray-600 sm:text-[18px]">

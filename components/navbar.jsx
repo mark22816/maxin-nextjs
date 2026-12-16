@@ -57,7 +57,7 @@ export default function Navbar() {
                             <div
                                 onClick={() => setOpenDropdown(null)}
                                 className={`
-                                    absolute top-full left-0 pt-2 min-w-64 transition-all duration-300
+                                    absolute top-full right-0 pt-2 min-w-64 transition-all duration-300
                                     ${openDropdown === 'products' ? 'opacity-100 visible translate-y-0' : 'opacity-0 invisible -translate-y-2'}
                                 `}
                             >
@@ -95,7 +95,7 @@ export default function Navbar() {
                             <div
                                 onClick={() => setOpenDropdown(null)}
                                 className={`
-                                    absolute top-full left-0 pt-2 min-w-64 transition-all duration-300
+                                    absolute top-full right-0 pt-2 min-w-64 transition-all duration-300
                                     ${openDropdown === 'about' ? 'opacity-100 visible translate-y-0' : 'opacity-0 invisible -translate-y-2'}
                                 `}
                             >
@@ -154,7 +154,7 @@ export default function Navbar() {
                             </button>
                             {openDropdown === 'products-mobile' && (
                                 <div className="pl-0 mt-2 space-y-2">
-                                    <Link href="/PAGES/life-variables-mutual-fund" onClick={() => setMobileMenuIsOpen(false)} className="block font-bold py-2 pl-3 text-[#012289] hover:bg-[#012289] hover:text-white text-sm">
+                                    <Link href="/page/life-variables-mutual-fund" onClick={() => setMobileMenuIsOpen(false)} className="block font-bold py-2 pl-3 text-[#012289] hover:bg-[#012289] hover:text-white text-sm">
                                         Life, Variable Life & Mutual Funds
                                     </Link>
                                     <Link href="/page/non-life-insurance" onClick={() => setMobileMenuIsOpen(false)} className="block font-bold py-2 pl-3 text-[#012289] hover:bg-[#012289] hover:text-white text-sm">

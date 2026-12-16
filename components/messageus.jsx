@@ -109,7 +109,7 @@ export default function ContactForm() {
             {/* Right: Text + Form */}
             <div>
               {/* Heading */}
-              <h2 className="text-2xl md:text-3xl font-extrabold text-[#012289] text-center uppercase tracking-wide">
+              <h2 className="text-2xl md:text-3xl font-extrabold text-[#012289] text-center  tracking-wide">
                 Send us a message
               </h2>
 

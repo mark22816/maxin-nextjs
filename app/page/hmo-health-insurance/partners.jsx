@@ -12,6 +12,7 @@ const partners = [
   { src: "/images/philcare.png", alt: "PhilCare" },
   { src: "/images/IMS.png", alt: "IMS" },
   { src: "/images/AVEGA.png", alt: "Avega" },
+  { src: "/images/pacific-cross.png", alt: "Pacific Cross" },
 ];
 
 // Duplicate logos for seamless marquee

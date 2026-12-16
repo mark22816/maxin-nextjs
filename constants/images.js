@@ -3,18 +3,16 @@
 export const IMAGES = {
   heroBackground: "/images/HMO.jpg",
   maxinlogo: "/images/MAXIN.jpg",
-  image4: "/images/4.jpg",
-  image5: "/images/5.jpg",
-  image6: "/images/6.jpg",
-  image7: "/images/7.jpg",
-  image8: "/images/8.jpg",
-  image9: "/images/9.jpg",
-  image10: "/images/10.jpg",
-  image11: "/images/11.jpg",
+  image4: "/images/home-hero-image/cristmass-party.jpg",
+  image5: "/images/home-hero-image/HMO.jpg",
+  image6: "/images/home-hero-image/pioneer.jpg",
+  image7: "/images/home-hero-image/rhea.jpg",
+  image8: "/images/home-hero-image/rhea2.jpg",
+  
 
   service1: "/images/background.png",
-  service2: "/images/non-lifeinsurance.png",
-  service3: "/images/HMO.png",
+  service2: "/images/non-life.jpg",
+  service3: "/images/health.jpg",
   service4: "/images/CONSULTINGIMAGE.png",
   servicesBackground: "/images/MachicaBuilding.png",
 
@@ -36,9 +34,9 @@ export const IMAGES = {
   Product14: "/images/SAVINGS&EDUCATIONAL PLAN.png",
   Product15: "/images/INVESTMENT.png",
 
-  GetQuote: "/images/getquote.png",
-  Claims: "/images/claims.jpg",
-
+  
+  Claims: "/images/Claime.jpg",
+  Qoute: "/images/getqoutes.jpg",
 
 
   aboutimage: "/images/1.jpg",

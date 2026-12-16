@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Image from "next/image";
 
 const LINKS = [
   { label: "Quote Requests", href: "/page/admin" },
@@ -19,7 +20,7 @@ export function MobileNav() {
         <Link
           key={href}
           href={href}
-          className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium ${
+          className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium first:ml-auto last:mr-auto ${
             pathname === href ? "bg-[#012289] text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200"
           }`}
         >
@@ -34,9 +35,17 @@ export default function AdminSidebar({ onSignOut }) {
   const pathname = usePathname();
   return (
     <aside className="hidden flex-col bg-gradient-to-b from-[#012289] to-[#14678d] px-4 py-7 text-white lg:flex">
-      <p className="px-3 pb-6 text-xl font-bold tracking-wide">
-        MAXIN <span className="font-normal opacity-80">Admin</span>
-      </p>
+      <div className="flex items-center justify-center gap-2 px-3 pb-6 text-xl font-bold tracking-wide">
+        <Image
+          src="/images/MAXIN.png"
+          alt="Maxin Logo"
+          width={150}
+          height={1}
+          priority
+          className="brightness-0 invert"
+        />
+       
+      </div>
 
       <nav className="space-y-1">
         {LINKS.map(({ label, href }) => (
@@ -55,7 +64,7 @@ export default function AdminSidebar({ onSignOut }) {
       <button
         type="button"
         onClick={onSignOut}
-        className="mt-auto rounded-xl px-4 py-3 text-left text-[15px] text-white/80 hover:bg-white/10"
+        className="mt-auto rounded-xl px-4 py-3 text-center border border-white text-[15px] text-white hover:bg-white/10"
       >
         Sign out
       </button>
