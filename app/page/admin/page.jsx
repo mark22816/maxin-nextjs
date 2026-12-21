@@ -6,12 +6,15 @@ import AuthGuard from "../../../components/admin/auth_guard"; // adjust to where
 import AdminSidebar, { MobileNav } from "../../../components/admin/admin_sidebar";
 import DeleteSection from "../../../components/admin/delete_section";
 
+
 const BUCKET = "lead-documents";
 
 const SOURCES = [
   { table: "life_mutual_funds_leads", label: "Life / Mutual Funds" },
-  { table: "hmo_personal_leads", label: "HMO Personal" },
-  { table: "hmo_business_leads", label: "HMO Business" },
+  { table: "hmo_personal_leads", label: " Personal" },
+  { table: "hmo_business_leads", label: "Business" },
+  { table: "family_insurance_leads", label: "Family" },
+  { table: "prepaid_health_card_leads", label: "Prepaid Health Card" },
   { table: "fire_insurance_leads", label: "Fire Insurance" },
   { table: "motorcar_insurance_leads", label: "Motor Car Insurance" },
   { table: "travel_insurance_leads", label: "Travel Insurance" },
@@ -21,6 +24,7 @@ const SOURCES = [
   { table: "engineering_insurance_leads", label: "Engineering Insurance" },
   { table: "general_liability_leads", label: "General Liability" },
   { table: "professional_indemnity_leads", label: "Professional Indemnity" },
+
 ];
 
 const nameOf = (r) => r.full_name || r.company_name || r.contact_person || "—";

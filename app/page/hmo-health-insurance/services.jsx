@@ -4,10 +4,14 @@ import Link from "next/link";
 import { User, Users, Briefcase, CreditCard } from "lucide-react";
 import Container from "../../../Layout/container";
 
-const audienceCategories = [
+// URL of the Get Quote page
+const FORM_PATH = "/page/get-quote/index";
+
+// "name" must match the product names in the HMO page
+const products = [
   {
     id: "individuals",
-    href: "/healthcare/individuals",
+    name: "I'm a Individual",
     icon: User,
     title: "Individuals",
     description:
@@ -15,7 +19,7 @@ const audienceCategories = [
   },
   {
     id: "families",
-    href: "/healthcare/families",
+    name: "Families",
     icon: Users,
     title: "Families",
     description:
@@ -23,7 +27,7 @@ const audienceCategories = [
   },
   {
     id: "smes-corporations",
-    href: "/healthcare/corporate",
+    name: "I'm a business",
     icon: Briefcase,
     title: "SMEs or Corporations",
     description:
@@ -31,7 +35,7 @@ const audienceCategories = [
   },
   {
     id: "prepaid-health-card",
-    href: "/healthcare/prepaid-card",
+    name: "Prepaid Health Card",
     icon: CreditCard,
     title: "Prepaid Health Cards",
     description:
@@ -64,7 +68,7 @@ function AudienceCard({ href, title, description, icon: Icon, index, isLast }) {
       href={href}
       ref={cardRef}
       style={{ transitionDelay: `${index * 100}ms` }}
-      className={`group relative flex h-full flex-col items-center  text-center px-6 py-10 transition-all duration-700 ease-out ${
+      className={`group relative flex h-full flex-col items-center text-center px-6 py-10 transition-all duration-700 ease-out ${
         isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
       }`}
     >
@@ -101,11 +105,12 @@ export default function AudienceSection() {
       <Container className="w-full">
         <div className="rounded-3xl bg-white shadow-2xl overflow-hidden py-12 px-6 lg:px-12">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {audienceCategories.map((item, i) => (
+            {products.map((item, i) => (
               <AudienceCard
                 key={item.id}
                 index={i}
-                isLast={i === audienceCategories.length - 1}
+                isLast={i === products.length - 1}
+                href={`${FORM_PATH}?tab=hmo&product=${encodeURIComponent(item.name)}`}
                 {...item}
               />
             ))}

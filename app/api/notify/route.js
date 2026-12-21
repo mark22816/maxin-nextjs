@@ -21,7 +21,7 @@ async function sendEmail({ formName, fullName, email, mobile }) {
       from: process.env.NOTIFY_FROM_EMAIL,
       to: process.env.NOTIFY_ADMIN_EMAIL,
       subject: `New ${safeForm} Prospect Client: ${safeName}`,
-      html: `<p>A new ${safeForm} form was submitted.</p>
+      html: `<p>A new ${safeForm} form was submitted by:.</p>
              <p><b>Name:</b> ${safeName}<br/>
              <b>Email:</b> ${escapeHtml(email)}<br/>
              <b>Mobile:</b> ${escapeHtml(mobile)}</p>`,

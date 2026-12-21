@@ -152,7 +152,7 @@ export default function Hero() {
 
                   {/* Card body */}
                   <div className="px-4 pb-4 pt-4">
-                    <h3 className="text-[15px] font-semibold text-[#1a9cc4]">
+                    <h3 className="text-[18px] font-semibold text-maxin-cyan">
                       {career.title}
                     </h3>
                     <p className="mt-8 text-[15px] text-gray-800">

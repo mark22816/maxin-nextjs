@@ -77,7 +77,7 @@ export default function Hero1() {
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-5xl xl:text-6xl 2xl:text-[4.2rem] font-bold tracking-tight leading-[1.08] mb-6">
               <span className="block text-gray-900">Protect What</span>
 
-              <span className="block bg-gradient-to-r from-[#002288] via-[#1a9cc4] to-cyan-500 bg-clip-text text-transparent">
+              <span className="block text-[#002288]">
                 Matters Most.
               </span>
 

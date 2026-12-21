@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -32,3 +32,18 @@ body {
   color: var(--foreground);
   font-family: DM Sans, Helvetica, sans-serif;
 }
+
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+ @keyframes hero-float {
+          0%   { transform: translateY(0);     animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+          50%  { transform: translateY(-18px); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+          100% { transform: translateY(0); }
+        }
+        .hero-float {
+          animation: hero-float 9.5s infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .hero-float { animation: none; }
+        }

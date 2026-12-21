@@ -15,18 +15,8 @@ const partners = [
 export default function Hero() {
   return (
     <section className="relative flex min-h-[70vh] w-full items-center overflow-hidden  mt-20 sm:mt-26">
-      <style>{`
-        @keyframes hero-bounce {
-          0%, 100% { transform: translateY(0); animation-timing-function: cubic-bezier(0.8, 0, 1, 1); }
-          50% { transform: translateY(-18px); animation-timing-function: cubic-bezier(0, 0, 0.2, 1); }
-        }
-        .hero-bounce {
-          animation: hero-bounce 9.5s infinite;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .hero-bounce { animation: none; }
-        }
-      `}</style>
+      
+       
 
       {/* Background image */}
       <Image
@@ -93,7 +83,7 @@ export default function Hero() {
                 <span className="h-1 w-16 rounded-full bg-white" />
               </div>
 
-              <div className="hero-bounce relative aspect-[5/4] w-full overflow-hidden rounded-tl-xl rounded-br-xl rounded-tr-[60px] rounded-bl-[60px] sm:rounded-tr-[90px] sm:rounded-bl-[90px] lg:rounded-tr-[120px] lg:rounded-bl-[120px]">
+              <div className="hero-float relative aspect-[5/4] w-full overflow-hidden rounded-tl-xl rounded-br-xl rounded-tr-[60px] rounded-bl-[60px] sm:rounded-tr-[90px] sm:rounded-bl-[90px] lg:rounded-tr-[120px] lg:rounded-bl-[120px]">
                 <Image
                   src="/images/health.jpg"
                   alt="HMO Health Insurance"

@@ -18,19 +18,36 @@ const PRODUCTS = [
 const SALUTATIONS = ["Mr.", "Ms.", "Mrs."];
 const MAX_FILE_MB = 5;
 
-// Change this one value to change the background of all three cards
-const CARD_BG = "rounded-2xl border border-gray-200 bg-white px-6 py-8 shadow-sm sm:px-8 sm:py-10";
+// Change this one value to change the look of the card
+const CARD_BG = "rounded-3xl border border-gray-200 bg-white px-5 py-8 shadow-[0_8px_30px_rgba(1,34,137,0.06)] sm:px-10 sm:py-12";
 
 const inputClass = (hasError) =>
-    `w-full border rounded-xl border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#3b97ee] focus:outline-none ${
+    `w-full rounded-xl border bg-white px-4 py-3 text-sm text-gray-900 placeholder:text-gray-400 transition focus:outline-none focus:ring-4 ${
         hasError
-            ? "border-red-500 focus:border-red-500 focus:ring-red-500/30"
-            : "border-[#1d688b] focus:border-[#012289] focus:ring-[#012289]/30"
+            ? "border-red-500 focus:border-red-500 focus:ring-red-500/15"
+            : "border-gray-300 hover:border-[#1a9cc4] focus:border-[#012289] focus:ring-[#012289]/10"
     }`;
 
+const labelClass = "mb-2 block text-sm font-semibold text-[#012289]";
 
-const labelClass = "mb-2 block text-[15px] font-medium text-[#1a9cc4]";
-
+function SectionHeading({ step, title, subtitle, id, hidden }) {
+    return (
+        <div className="mb-6 flex items-start gap-4">
+            <span
+                aria-hidden="true"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#012289] text-sm font-bold text-white"
+            >
+                {step}
+            </span>
+            <div>
+                <h2 id={id} className="text-lg font-bold text-[#012289] sm:text-xl">
+                    {title}
+                </h2>
+                {subtitle && <p className="mt-0.5 text-sm text-gray-600 sm:text-base">{subtitle}</p>}
+            </div>
+        </div>
+    );
+}
 
 function Field({ id, label, error, children }) {
     return (
@@ -194,38 +211,55 @@ export default function LifeMutualFunds() {
 
     return (
         <>
-        <section className="w-full bg-white py-10 lg:py-16 ">
+        <section
+            aria-labelledby="page-title"
+            className="w-full bg-gradient-to-b from-[#f4f8fd] to-white py-10 lg:py-16"
+        >
             <Container>
+                {/* Page header (the page's only H1) */}
+                <header className="mx-auto mb-8 max-w-3xl text-center lg:mb-12">
+                    <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#1a9cc4]">
+                        Insurance &amp; Investments
+                    </p>
+                    <h1 id="page-title" className="text-3xl font-extrabold leading-tight text-[#012289] sm:text-4xl lg:text-5xl">
+                        Apply for Life Insurance &amp; Mutual Funds
+                    </h1>
+                    <p className="mt-4 text-base leading-relaxed text-gray-600 sm:text-lg">
+                        Choose the plans you&apos;re interested in and share your details. A MAXIN advisor will
+                        reach out to guide you through your options.
+                    </p>
+                </header>
+
                 <form
                     ref={formRef}
                     onSubmit={handleSubmit}
                     noValidate
-                    className="grid items-start  gap-6 lg:grid-cols-[1fr_1.4fr]"
+                    aria-labelledby="page-title"
+                    className={`${CARD_BG} mx-auto flex max-w-full flex-col gap-10`}
                 >
                     {/* 1. Select Products */}
-                    <fieldset
-                        aria-describedby={errors.products ? "products-error" : undefined}
-                        className={` ${CARD_BG} p-6 shadow-sm sm:p-8`}
-                    >
+                    <fieldset aria-describedby={errors.products ? "products-error" : undefined}>
                         <legend className="sr-only">Select products</legend>
-                        <h2 className="text-[18px] sm:text-[20px] font-bold text-[#012289]" aria-hidden="true">
-                            Select Products
-                        </h2>
-                        <p className="mt-1 mb-5 text-[14px] sm:text-[16px] font-medium text-[#1a9cc4]">You can select multiple types of insurance.</p>
+                        <SectionHeading
+                            step="1"
+                            id="products-heading"
+                            title="Select Products"
+                            subtitle="You can select multiple types of insurance."
+                        />
 
-                        <div className="space-y-3">
+                        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                             {PRODUCTS.map((name, i) => {
                                 const checked = products.includes(name);
                                 return (
                                     <label
                                         key={name}
                                         htmlFor={`product-${i}`}
-                                        className={`flex cursor-pointer items-center gap-3 rounded-3xl    px-4 py-3 transition-colors  ${
+                                        className={`flex cursor-pointer items-center gap-3 rounded border-1 px-4 py-4 transition focus-within:ring-4 focus-within:ring-[#012289]/10 ${
                                             checked
-                                                ? "border-[#1a9cc4]  bg-white"
+                                                ? "border-[#012289] bg-[#012289]/5"
                                                 : errors.products
-                                                ? "border-red-400 bg-white/60"
-                                                : "border-transparent bg-white/60 hover:bg-white"
+                                                ? "border-red-400 bg-white"
+                                                : "border-gray-200 bg-white hover:border-[#1a9cc4]"
                                         }`}
                                     >
                                         <input
@@ -235,9 +269,11 @@ export default function LifeMutualFunds() {
                                             type="checkbox"
                                             checked={checked}
                                             onChange={() => toggleProduct(name)}
-                                            className="h-4 w-4  shrink-0 cursor-pointer border-gray-400 accent-[#1a9cc4] focus:outline-none rounded-3xl"
+                                            className="h-5 w-5 shrink-0 cursor-pointer rounded accent-[#012289] focus:outline-none"
                                         />
-                                        <span className="text-[16px] sm:text-[18px] font-bold text-[#012289]">{name}</span>
+                                        <span className="text-[15px] font-bold leading-snug text-[#012289] sm:text-base">
+                                            {name}
+                                        </span>
                                     </label>
                                 );
                             })}
@@ -251,88 +287,96 @@ export default function LifeMutualFunds() {
                     </fieldset>
 
                     {/* 2. Client Information */}
-                    <div className={` ${CARD_BG} p-6 shadow-sm sm:p-8`}>
-                        <h2 className="mb-6 text-[18px] sm:text-xl font-bold text-[#012289]"> Client Information</h2>
+                    <div className="border-t border-gray-200 pt-10">
+                        <SectionHeading
+                            step="2"
+                            id="client-heading"
+                            title="Client Information"
+                            subtitle="Tell us how we can reach you."
+                        />
 
                         <div className="space-y-5">
-                            <Field id="salutation" label="Salutation" error={errors.salutation}>
-                                <div className="relative" ref={salutationRef}>
-                                    <button
-                                        type="button"
-                                        id="salutation"
-                                        onClick={() => setSalutationOpen((prev) => !prev)}
-                                        aria-haspopup="listbox"
-                                        aria-expanded={salutationOpen}
-                                        aria-invalid={!!errors.salutation}
-                                        aria-describedby={errors.salutation ? "salutation-error" : undefined}
-                                        className={`${inputClass(!!errors.salutation)} px-5 text-left relative`}
-                                    >
-                                        <span className={salutation ? "text-gray-900" : "text-gray-400"}>
-                                            {salutation || "Select…"}
-                                        </span>
-                                        <svg
-                                            className={`absolute right-5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#012289] pointer-events-none transition-transform duration-200 ${
-                                                salutationOpen ? "rotate-180" : ""
-                                            }`}
-                                            fill="none"
-                                            viewBox="0 0 24 24"
-                                            stroke="currentColor"
+                            <div className="grid gap-5 sm:grid-cols-[180px_1fr]">
+                                <Field id="salutation" label="Salutation" error={errors.salutation}>
+                                    <div className="relative" ref={salutationRef}>
+                                        <button
+                                            type="button"
+                                            id="salutation"
+                                            onClick={() => setSalutationOpen((prev) => !prev)}
+                                            aria-haspopup="listbox"
+                                            aria-expanded={salutationOpen}
+                                            aria-invalid={!!errors.salutation}
+                                            aria-describedby={errors.salutation ? "salutation-error" : undefined}
+                                            className={`${inputClass(!!errors.salutation)} relative pr-10 text-left`}
                                         >
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M19 9l-7 7-7-7" />
-                                        </svg>
-                                    </button>
-
-                                    {/* Keeps the value in FormData */}
-                                    <input type="hidden" name="salutation" value={salutation} />
-
-                                    <div
-                                        role="listbox"
-                                        className={`absolute z-20 mt-2 w-full overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-lg origin-top transition-all duration-200 ease-out ${
-                                            salutationOpen
-                                                ? "opacity-100 scale-y-100 pointer-events-auto"
-                                                : "opacity-0 scale-y-95 pointer-events-none"
-                                        }`}
-                                    >
-                                        {SALUTATIONS.map((s) => (
-                                            <div
-                                                key={s}
-                                                role="option"
-                                                aria-selected={salutation === s}
-                                                onClick={() => {
-                                                    setSalutation(s);
-                                                    setErrors((er) => ({ ...er, salutation: undefined }));
-                                                    setSalutationOpen(false);
-                                                }}
-                                                className={`cursor-pointer px-5 py-3 text-sm transition-colors ${
-                                                    salutation === s
-                                                        ? "bg-[#012289]/5 font-medium text-[#012289]"
-                                                        : "text-gray-700 hover:bg-gray-50"
+                                            <span className={salutation ? "text-gray-900" : "text-gray-400"}>
+                                                {salutation || "Select…"}
+                                            </span>
+                                            <svg
+                                                className={`pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#012289] transition-transform duration-200 ${
+                                                    salutationOpen ? "rotate-180" : ""
                                                 }`}
+                                                fill="none"
+                                                viewBox="0 0 24 24"
+                                                stroke="currentColor"
+                                                aria-hidden="true"
                                             >
-                                                {s}
-                                            </div>
-                                        ))}
-                                    </div>
-                                </div>
-                            </Field>
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M19 9l-7 7-7-7" />
+                                            </svg>
+                                        </button>
 
-                            <Field id="fullName" label="Full Name" error={errors.fullName}>
-                                <input
-                                    id="fullName"
-                                    name="fullName"
-                                    type="text"
-                                    autoComplete="name"
-                                    value={fullName}
-                                    onChange={(e) => {
-                                        setFullName(e.target.value);
-                                        setErrors((er) => ({ ...er, fullName: undefined }));
-                                    }}
-                                    aria-invalid={!!errors.fullName}
-                                    aria-describedby={errors.fullName ? "fullName-error" : undefined}
-                                    placeholder="Juan Dela Cruz"
-                                    className={inputClass(!!errors.fullName)}
-                                />
-                            </Field>
+                                        {/* Keeps the value in FormData */}
+                                        <input type="hidden" name="salutation" value={salutation} />
+
+                                        <div
+                                            role="listbox"
+                                            className={`absolute z-20 mt-2 w-full origin-top overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-lg transition-all duration-200 ease-out ${
+                                                salutationOpen
+                                                    ? "pointer-events-auto scale-y-100 opacity-100"
+                                                    : "pointer-events-none scale-y-95 opacity-0"
+                                            }`}
+                                        >
+                                            {SALUTATIONS.map((s) => (
+                                                <div
+                                                    key={s}
+                                                    role="option"
+                                                    aria-selected={salutation === s}
+                                                    onClick={() => {
+                                                        setSalutation(s);
+                                                        setErrors((er) => ({ ...er, salutation: undefined }));
+                                                        setSalutationOpen(false);
+                                                    }}
+                                                    className={`cursor-pointer px-5 py-3 text-sm transition-colors ${
+                                                        salutation === s
+                                                            ? "bg-[#012289]/5 font-medium text-[#012289]"
+                                                            : "text-gray-700 hover:bg-gray-50"
+                                                    }`}
+                                                >
+                                                    {s}
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </Field>
+
+                                <Field id="fullName" label="Full Name" error={errors.fullName}>
+                                    <input
+                                        id="fullName"
+                                        name="fullName"
+                                        type="text"
+                                        autoComplete="name"
+                                        value={fullName}
+                                        onChange={(e) => {
+                                            setFullName(e.target.value);
+                                            setErrors((er) => ({ ...er, fullName: undefined }));
+                                        }}
+                                        aria-invalid={!!errors.fullName}
+                                        aria-describedby={errors.fullName ? "fullName-error" : undefined}
+                                        placeholder="Juan Dela Cruz"
+                                        className={inputClass(!!errors.fullName)}
+                                    />
+                                </Field>
+                            </div>
 
                             <div className="grid gap-5 sm:grid-cols-2">
                                 <Field id="birthday" label="Birthday" error={errors.birthday}>
@@ -367,89 +411,93 @@ export default function LifeMutualFunds() {
                                         }}
                                         aria-invalid={!!errors.contact}
                                         aria-describedby={errors.contact ? "contact-error" : undefined}
-                                        placeholder="0917 123 4567"
+                                        placeholder="+63 917 123 4567"
                                         className={inputClass(!!errors.contact)}
                                     />
                                 </Field>
                             </div>
 
-                            <Field id="email" label="Email" error={errors.email}>
-                                <input
-                                    id="email"
-                                    name="email"
-                                    type="email"
-                                    inputMode="email"
-                                    autoComplete="email"
-                                    value={email}
-                                    onChange={(e) => {
-                                        setEmail(e.target.value);
-                                        setErrors((er) => ({ ...er, email: undefined }));
-                                    }}
-                                    aria-invalid={!!errors.email}
-                                    aria-describedby={errors.email ? "email-error" : undefined}
-                                    placeholder="you@example.com"
-                                    className={inputClass(!!errors.email)}
-                                />
-                            </Field>
-
-                            {/* Upload */}
-                            <div>
-                                <span className={labelClass}>
-                                    Supporting Documents <span className="font-normal text-gray-500">(optional)</span>
-                                </span>
-
-                                <label
-                                    htmlFor="files"
-                                    className={`flex cursor-pointer flex-col items-center justify-center border-2 border-dashed bg-white px-4 py-6 text-center transition-colors focus-within:ring-2 focus-within:ring-[#012289]/30 hover:border-[#012289] ${
-                                        errors.files ? "border-red-500" : "border-[#1d688b]/50"
-                                    }`}
-                                >
-                                    <span className="text-sm font-medium text-[#012289]">Upload files</span>
-                                    <span className="mt-1 text-xs text-gray-500">
-                                        PDF, JPG or PNG, up to {MAX_FILE_MB}MB each
-                                    </span>
+                            {/* Email + Upload: one column on mobile, 2-column grid from sm up */}
+                            <div className="grid items-start gap-5 sm:grid-cols-2">
+                                <Field id="email" label="Email" error={errors.email}>
                                     <input
-                                        ref={fileRef}
-                                        id="files"
-                                        type="file"
-                                        multiple
-                                        accept=".pdf,.jpg,.jpeg,.png"
-                                        onChange={(e) => handleFiles(e.target.files)}
-                                        aria-describedby={errors.files ? "files-error" : undefined}
-                                        className="sr-only"
+                                        id="email"
+                                        name="email"
+                                        type="email"
+                                        inputMode="email"
+                                        autoComplete="email"
+                                        value={email}
+                                        onChange={(e) => {
+                                            setEmail(e.target.value);
+                                            setErrors((er) => ({ ...er, email: undefined }));
+                                        }}
+                                        aria-invalid={!!errors.email}
+                                        aria-describedby={errors.email ? "email-error" : undefined}
+                                        placeholder="you@example.com"
+                                        className={inputClass(!!errors.email)}
                                     />
-                                </label>
+                                </Field>
 
-                                {errors.files && (
-                                    <p id="files-error" role="alert" className="mt-1.5 text-sm text-red-600">
-                                        {errors.files}
-                                    </p>
-                                )}
+                                {/* Upload */}
+                                <div>
+                                    <span className={labelClass}>
+                                        Supporting Documents <span className="font-normal text-gray-500">(optional)</span>
+                                    </span>
 
-                                {files.length > 0 && (
-                                    <ul className="mt-3 space-y-2">
-                                        {files.map((f, i) => (
-                                            <li
-                                                key={`${f.name}-${i}`}
-                                                className="flex items-center justify-between gap-3 rounded-lg bg-white px-3 py-2 text-sm text-gray-700"
-                                            >
-                                                <span className="truncate">{f.name}</span>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => setFiles((prev) => prev.filter((_, idx) => idx !== i))}
-                                                    aria-label={`Remove ${f.name}`}
-                                                    className="shrink-0 rounded px-2 py-1 text-red-600 hover:bg-red-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500/40"
+                                    <label
+                                        htmlFor="files"
+                                        className={`flex cursor-pointer flex-col items-left justify-center rounded-md border border-dashed bg-[#f4f8fd] px-4 py-1.5  text-left transition-colors focus-within:ring-4 focus-within:ring-[#012289]/10  hover:bg-[#eaf2fb] ${
+                                            errors.files ? "border-red-500" : "border-[#1a9cc4]/50"
+                                        }`}
+                                    >
+                                        
+                                        <span className="text-xs font-semibold text-[#012289]">Click to upload files</span>
+                                        <span className="mt-1 text-xs text-gray-500">
+                                            PDF, JPG or PNG, up to {MAX_FILE_MB}MB each
+                                        </span>
+                                        <input
+                                            ref={fileRef}
+                                            id="files"
+                                            type="file"
+                                            multiple
+                                            accept=".pdf,.jpg,.jpeg,.png"
+                                            onChange={(e) => handleFiles(e.target.files)}
+                                            aria-describedby={errors.files ? "files-error" : undefined}
+                                            className="sr-only"
+                                        />
+                                    </label>
+
+                                    {errors.files && (
+                                        <p id="files-error" role="alert" className="mt-1.5 text-sm text-red-600">
+                                            {errors.files}
+                                        </p>
+                                    )}
+
+                                    {files.length > 0 && (
+                                        <ul className="mt-3 space-y-2">
+                                            {files.map((f, i) => (
+                                                <li
+                                                    key={`${f.name}-${i}`}
+                                                    className="flex items-center justify-between gap-3 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700"
                                                 >
-                                                    Remove
-                                                </button>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                )}
+                                                    <span className="truncate">{f.name}</span>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setFiles((prev) => prev.filter((_, idx) => idx !== i))}
+                                                        aria-label={`Remove ${f.name}`}
+                                                        className="shrink-0 rounded px-2 py-1 text-red-600 hover:bg-red-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500/40"
+                                                    >
+                                                        Remove
+                                                    </button>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    )}
+                                </div>
                             </div>
 
                             {/* Terms & Conditions */}
-                            <div>
+                            <div className="rounded-2xl bg-[#f4f8fd] p-4 sm:p-5">
                                 <label
                                     htmlFor="agreed"
                                     className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-gray-600 md:text-sm"
@@ -467,7 +515,7 @@ export default function LifeMutualFunds() {
                                         aria-describedby={errors.agreed ? "agreed-error" : undefined}
                                         className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded border-gray-400 accent-[#012289] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#012289]/40"
                                     />
-                                    <span className="space-y-3 block">
+                                    <span className="block space-y-3">
                                         <span className="block">
                                             By clicking the Submit button, I acknowledge that I have read and agree to the
                                             collection and use of my personal data by MAXIN, as outlined in their{" "}
@@ -479,7 +527,7 @@ export default function LifeMutualFunds() {
                                                     setAgreed(true);
                                                     setErrors((er) => ({ ...er, agreed: undefined }));
                                                 }}
-                                                className="text-[#1d688b] underline hover:text-[#012289]"
+                                                className="font-medium text-[#1d688b] underline hover:text-[#012289]"
                                             >
                                                 Privacy Policy
                                             </Link>
@@ -495,26 +543,26 @@ export default function LifeMutualFunds() {
                                 </label>
 
                                 {errors.agreed && (
-                                    <p id="agreed-error" role="alert" className="mt-1.5 text-sm text-red-600">
+                                    <p id="agreed-error" role="alert" className="mt-2 text-sm text-red-600">
                                         {errors.agreed}
                                     </p>
                                 )}
                             </div>
 
                             {/* Submit */}
-                            <div className="flex justify-end px-5 py-5 sm:px-8">
+                            <div className="pt-2">
                                 <button
                                     type="submit"
                                     disabled={busy}
-                                    className="w-full bg-[#012289] px-10 py-3 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#14678d] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1a9cc4] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                                    aria-busy={busy}
+                                    className="w-full rounded-xl bg-[#012289] px-12 py-4 text-base font-bold text-white shadow-md shadow-[#012289]/20 transition hover:bg-[#1a9cc4] hover:shadow-lg active:scale-[0.99] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#1a9cc4]/40 disabled:cursor-not-allowed disabled:opacity-60"
                                 >
-                                    Submit
+                                    {busy ? "Submitting…" : "Submit Application"}
                                 </button>
                             </div>
                         </div>
                     </div>
                 </form>
-
             </Container>
         </section>
 

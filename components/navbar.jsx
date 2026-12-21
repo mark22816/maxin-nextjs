@@ -16,7 +16,7 @@ export default function Navbar() {
     };
 
     return (
-        <nav className="fixed  w-full transition-all duration-300 bg-sky-50 backdrop-blur-sm">
+        <nav className="fixed  w-full transition-all duration-300 bg-sky-50 backdrop-blur-sm shadow-sm z-50">
             <Container>
                 <div className="flex justify-between items-center h-12 sm:h-18 ">
                     <div>

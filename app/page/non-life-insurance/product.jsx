@@ -160,15 +160,7 @@ function ProductCard({ image, title, description, code, icon: Icon, index }) {
           {description}
         </p>
 
-        <div className="mt-auto flex items-center gap-1.5 text-sm font-medium text-maxin-blue">
-          <span className="border-b border-transparent group-hover:border-maxin-blue transition-colors">
-            View coverage details
-          </span>
-          <ArrowUpRight
-            size={16}
-            className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-          />
-        </div>
+        
       </div>
     </div>
   );
