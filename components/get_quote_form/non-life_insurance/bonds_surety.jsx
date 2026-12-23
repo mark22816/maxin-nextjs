@@ -112,7 +112,7 @@ export default function BondSurety() {
       >
         {/* Header */}
         <header className="rounded-t-3xl bg-[#f4f8fd] px-5 py-6 sm:px-10">
-          <h2 id="bond-surety-title" className="text-xl font-bold text-[#012289] sm:text-2xl">
+          <h2 id="bond-surety-title" className="text-xl font-bold text-maxin-blue sm:text-2xl">
             Please Complete the Bond and Surety Insurance Form
           </h2>
           <p className="mt-1 text-sm text-gray-600 sm:text-base">
@@ -266,7 +266,7 @@ export default function BondSurety() {
               name="supportingImage"
               type="file"
               accept="image/*"
-              className="block w-full cursor-pointer rounded-2xl border border-dashed border-[#1a9cc4]/50 bg-[#f4f8fd] p-3 text-sm text-gray-700 transition-colors hover:border-[#012289] hover:bg-[#eaf2fb] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#012289]/10 file:mr-4 file:cursor-pointer file:rounded-lg file:border-0 file:bg-[#1a9cc4] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-[#012289]"
+              className="block w-full cursor-pointer rounded-2xl border border-dashed border-maxin-cyan/50 bg-[#f4f8fd] p-3 text-sm text-gray-700 transition-colors hover:border-maxin-blue hover:bg-[#eaf2fb] focus:outline-none focus-visible:ring-4 focus-visible:ring-maxin-blue/10 file:mr-4 file:cursor-pointer file:rounded-lg file:border-0 file:bg-maxin-cyan file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-maxin-blue"
             />
             <p className="mt-1.5 text-xs text-gray-500">
               Please wait for the upload status to display before submitting the form.
@@ -282,7 +282,7 @@ export default function BondSurety() {
                 type="checkbox"
                 name="agreed"
                 required
-                className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded border-gray-400 accent-[#012289] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#012289]/40"
+                className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded border-gray-400 accent-maxin-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-maxin-blue/40"
               />
               <span className="block space-y-3">
                 <span className="block">
@@ -308,7 +308,7 @@ export default function BondSurety() {
             type="submit"
             disabled={busy}
             aria-busy={busy}
-            className="w-full rounded-xl bg-[#012289] px-12 py-4 text-base font-bold text-white shadow-md shadow-[#012289]/20 transition hover:bg-[#14678d] hover:shadow-lg active:scale-[0.99] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#1a9cc4]/40 disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-xl bg-maxin-blue px-12 py-4 text-base font-bold text-white shadow-md shadow-maxin-cyan/20 transition hover:bg-[#14678d] hover:shadow-lg active:scale-[0.99] focus:outline-none focus-visible:ring-4 focus-visible:ring-maxin-cyan/40 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {busy ? "Submitting…" : "Submit Application"}
           </button>

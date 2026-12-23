@@ -20,7 +20,7 @@ async function sendEmail({ formName, fullName, email, mobile }) {
     body: JSON.stringify({
       from: process.env.NOTIFY_FROM_EMAIL,
       to: process.env.NOTIFY_ADMIN_EMAIL,
-      subject: `New ${safeForm} Prospect Client: ${safeName}`,
+      subject: `New Prospective ${safeForm}  Client: ${safeName}`,
       html: `<p>A new ${safeForm} form was submitted by:.</p>
              <p><b>Name:</b> ${safeName}<br/>
              <b>Email:</b> ${escapeHtml(email)}<br/>
@@ -37,7 +37,7 @@ async function sendSms({ formName, fullName, email, mobile }) {
   const params = {
     apikey: process.env.SEMAPHORE_API_KEY,
     number: process.env.NOTIFY_ADMIN_MOBILE,
-    message: `New ${formName} lead: ${fullName} - ${mobile} - ${email}`,
+    message: `New Prospective ${formName}  client: ${fullName} - ${mobile} - ${email}`,
   };
 
   // Only send a custom sender name if it is set (it must be approved by Semaphore).

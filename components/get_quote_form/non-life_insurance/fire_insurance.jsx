@@ -5,7 +5,8 @@ import { FireInsuranceForm } from "../../../lib/submitInsuranceform";
 import SuccessModal from "../../../components/success_message";
 import CaptchaModal from "../../../components/capcha";
 import useBirthdayAge from "../../../lib/userBirthdayAge";
-import Container from "../../../Layout/container";
+import { notifyAdmin } from "../../../lib/notifyAdmin";
+
 
 const SEX_OPTIONS = ["Male", "Female"];
 
@@ -90,15 +91,19 @@ export default function FireInsurance() {
         return;
       }
 
-      const { error } = await FireInsuranceForm(
-        new FormData(formRef.current)
-      );
+     
 
-      if (error) {
-        console.error(error.message, error.code, error.details, error.hint);
-        setCaptchaError("Something went wrong. Please try again.");
-        return;
-      }
+        const formData = new FormData(formRef.current);
+        const { error } = await FireInsuranceForm(formData);
+  
+        if (error) {
+          console.error(error.message, error.code, error.details, error.hint);
+          setCaptchaError("Something went wrong. Please try again.");
+          return;
+        }
+  
+        await notifyAdmin(formData, "Fire Insurance");
+  
 
       formRef.current.reset();
       resetAge();

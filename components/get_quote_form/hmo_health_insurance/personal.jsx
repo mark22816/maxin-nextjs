@@ -4,6 +4,7 @@ import Link from "next/link";
 import CaptchaModal from "../../../components/capcha";
 import { PersonalTypeForm } from "../../../lib/submitInsuranceform";
 import SuccessModal from "../../../components/success_message";
+import { notifyAdmin } from "../../../lib/notifyAdmin";
 
 const inputClass =
   "w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 placeholder:text-gray-400 transition hover:border-[#1a9cc4] focus:border-[#012289] focus:outline-none focus:ring-4 focus:ring-[#012289]/10";
@@ -75,13 +76,17 @@ export default function HMOPersonal() {
         return;
       }
 
-      const { error } = await PersonalTypeForm(new FormData(formRef.current));
+      const formData = new FormData(formRef.current);
+      const { error } = await  PersonalTypeForm(formData);
 
       if (error) {
         console.error(error.message, error.code, error.details, error.hint);
         setCaptchaError("Something went wrong. Please try again.");
         return;
       }
+
+      await notifyAdmin(formData, "HMO Personal");
+    
 
       formRef.current.reset();
       setShowCaptcha(false);

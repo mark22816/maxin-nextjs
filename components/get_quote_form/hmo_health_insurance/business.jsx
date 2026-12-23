@@ -1,21 +1,14 @@
 "use client";
 
-/**
- * HMOBusiness: get-quote form for HMO business leads.
- *
- * Flow: Submit -> captcha opens -> token verified at /api/verify-turnstile
- *       -> lead saved to Supabase (hmo_business_leads) -> success modal.
- *
- * Values are read with FormData, so every input needs a `name`
- * that matches what submitBusinessType() in lib/submitInsurance.js reads.
- */
-
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { BusinessTypeForm } from "../../../lib/submitInsuranceform";
 import CaptchaModal from "../../../components/capcha";
 import SuccessModal from "../../../components/success_message";
 import RoundedSelect from "../../../components/rounded_select";
+import { notifyAdmin } from "../../../lib/notifyAdmin";
+
+
 
 const BUSINESSREGISTERED_OPTIONS = ["Yes", "No"];
 const HAVEHMO_OPTIONS = ["Yes", "No"];
@@ -94,13 +87,16 @@ export default function HMOBusiness() {
         return;
       }
 
-      const { error } = await BusinessTypeForm(new FormData(formRef.current));
+      const formData = new FormData(formRef.current);
+      const { error } = await BusinessTypeForm(formData);
 
       if (error) {
         console.error(error.message, error.code, error.details, error.hint);
         setCaptchaError("Something went wrong. Please try again.");
         return;
       }
+
+      await notifyAdmin(formData, " HMO Business");
 
       formRef.current.reset();
       setBusinessRegistered("");
@@ -253,8 +249,8 @@ export default function HMOBusiness() {
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <Field id="contactPerson" label="Contact Person" required className="sm:col-span-2">
               <input
-                id="contactPerson"
-                name="contactPerson"
+                id="fullName"
+                name="fullName"
                 type="text"
                 autoComplete="name"
                 required
@@ -278,8 +274,8 @@ export default function HMOBusiness() {
 
             <Field id="contactNumber" label="Contact Number" required>
               <input
-                id="contactNumber"
-                name="contactNumber"
+                id="mobile"
+                name="mobile"
                 type="tel"
                 inputMode="tel"
                 autoComplete="tel"

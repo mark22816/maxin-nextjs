@@ -2,6 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import TopBar from "../components/topbar";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
+import ChatBot from "../components/chat_bot";
 import HideOnAdmin from "../components/hide_on_admin";
 import "./globals.css";
 
@@ -38,6 +39,7 @@ export default function RootLayout({ children }) {
 
         <HideOnAdmin>
           <Footer />
+          <ChatBot />
         </HideOnAdmin>
       </body>
     </html>

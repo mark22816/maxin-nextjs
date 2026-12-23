@@ -16,7 +16,7 @@ const offices = [
     label: "Tacloban Office",
     address: "Machica Group HQ, 121-A Independencia St., Brgy. 51, Tacloban City, Leyte, Philippines, 6500",
     mapQuery: "Machica Group HQ,121-A Independencia St., Brgy. 51, Tacloban City, Leyte, Philippines, 6500",
-    phone: ["+63 917 867 6837", "+63 968 690 8265"],
+    phone: ["+63 53 832 3567", "+63 968 690 8265"],
     email: "maxin.machicagroup@gmail.com",
   },
 ];

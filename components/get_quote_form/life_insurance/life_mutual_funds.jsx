@@ -5,6 +5,8 @@ import CaptchaModal from "../../../components/capcha"
 import Link from "next/link";
 import Container from "../../../Layout/container";
 import { useEffect, useRef, useState } from "react";
+import { notifyAdmin } from "../../../lib/notifyAdmin";
+
 
 const PRODUCTS = [
     "Life Insurance",
@@ -190,13 +192,16 @@ export default function LifeMutualFunds() {
                 return;
             }
 
-            const { error } = await submitLifeMutualFund(new FormData(formRef.current), files);
+            const formData = new FormData(formRef.current);
+            const { error } = await submitLifeMutualFund(formData, files);
 
             if (error) {
                 console.error(error.message, error.code, error.details, error.hint);
                 setCaptchaError("Something went wrong. Please try again.");
                 return;
             }
+
+            await notifyAdmin(formData, "Life Insurance & Mutual Fund");
 
             reset();
             setShowCaptcha(false);
@@ -400,7 +405,7 @@ export default function LifeMutualFunds() {
                                 <Field id="contact" label="Contact Number" error={errors.contact}>
                                     <input
                                         id="contact"
-                                        name="contact"
+                                        name="mobile"
                                         type="tel"
                                         inputMode="tel"
                                         autoComplete="tel"

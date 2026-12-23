@@ -6,6 +6,7 @@ import SuccessModal from "../../../components/success_message";
 import CaptchaModal from "../../../components/capcha";
 import useBirthdayAge from "../../../lib/userBirthdayAge";
 import RoundedSelect from "../../../components/rounded_select";
+import { notifyAdmin } from "../../../lib/notifyAdmin";
 
 const SEX_OPTIONS = ["Male", "Female"];
 
@@ -78,15 +79,16 @@ export default function Liability() {
         return;
       }
 
-      const { error } = await GeneralLiability(
-        new FormData(formRef.current)
-      );
+      const formData = new FormData(formRef.current);
+      const { error } = await GeneralLiability (formData);
 
       if (error) {
         console.error(error.message, error.code, error.details, error.hint);
         setCaptchaError("Something went wrong. Please try again.");
         return;
       }
+
+      await notifyAdmin(formData, "Comprehensive General Liability");
 
       formRef.current.reset();
       resetAge();

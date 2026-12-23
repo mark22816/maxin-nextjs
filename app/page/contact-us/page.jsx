@@ -6,15 +6,7 @@ import Offices from "../../../components/map";
 import MesssageUs from "../../../components/messageus";
 
 
-const vision =
-  "To be an internationally-recognized service group of socially inspiring leaders and professionals passionately driven by best practices and innovations in delivering optimum value to all domestic and overseas stakeholders.";
 
-const mission = [
-  "We shall forge ideal business relationship with business partners and clients.",
-  "We shall develop highly motivated, values-driven, and accomplished leaders and professionals.",
-  "We shall endeavor consistent leading-edge innovations and organizational excellence.",
-  "We shall afford best value to our stakeholders.",
-];
 
 export default function Hero() {
   return (

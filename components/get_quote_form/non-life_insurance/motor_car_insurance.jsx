@@ -6,6 +6,8 @@ import SuccessModal from "../../../components/success_message";
 import CaptchaModal from "../../../components/capcha";
 import RoundedSelect from "../../../components/rounded_select";
 import useBirthdayAge from "../../../lib/userBirthdayAge";
+import { notifyAdmin } from "../../../lib/notifyAdmin";
+
 
 const SEX_OPTIONS = ["Male", "Female"];
 const VEHICLETYPE_OPTIONS = ["Private Car", "Motorcycle", "Commercial Vehicle", "Others"];
@@ -82,13 +84,17 @@ export default function MotorCar() {
         return;
       }
 
-      const { error } = await MotorcarForm(new FormData(formRef.current));
+      const formData = new FormData(formRef.current);
+      const { error } = await MotorcarForm(formData);
 
       if (error) {
         console.error(error.message, error.code, error.details, error.hint);
         setCaptchaError("Something went wrong. Please try again.");
         return;
       }
+
+      await notifyAdmin(formData, "Motor Car Insurance");
+
 
       formRef.current.reset();
       resetAge();

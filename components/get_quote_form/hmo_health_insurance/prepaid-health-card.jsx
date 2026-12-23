@@ -4,6 +4,7 @@ import Link from "next/link";
 import CaptchaModal from "../../../components/capcha";
 import { PrepaidHealthCardForm } from "../../../lib/submitInsuranceform";
 import SuccessModal from "../../../components/success_message";
+import { notifyAdmin } from "../../../lib/notifyAdmin";
 
 const inputClass =
   "w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 placeholder:text-gray-400 transition hover:border-[#1a9cc4] focus:border-[#012289] focus:outline-none focus:ring-4 focus:ring-[#012289]/10";
@@ -78,13 +79,16 @@ export default function HMOPrepaid() {
         return;
       }
 
-      const { error } = await PrepaidHealthCardForm(new FormData(formRef.current));
+      const formData = new FormData(formRef.current);
+      const { error } = await   PrepaidHealthCardForm(formData);
 
       if (error) {
         console.error(error.message, error.code, error.details, error.hint);
         setCaptchaError("Something went wrong. Please try again.");
         return;
       }
+
+      await notifyAdmin(formData, "HMO Prepaid Health Card");
 
       formRef.current.reset();
       setShowCaptcha(false);
@@ -198,7 +202,7 @@ export default function HMOPrepaid() {
                     href="/privacy-policy"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-medium text-[#1d688b] underline hover:text-[#012289]"
+                    className="font-medium text-maxin-cyan underline hover:text-maxin-blue"
                   >
                     Privacy Policy
                   </Link>
@@ -215,7 +219,7 @@ export default function HMOPrepaid() {
             type="submit"
             disabled={busy}
             aria-busy={busy}
-            className="w-full rounded-xl bg-[#012289] px-12 py-4 text-base font-bold text-white shadow-md shadow-[#012289]/20 transition hover:bg-[#14678d] hover:shadow-lg active:scale-[0.99] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#1a9cc4]/40 disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-xl bg-[#012289] px-12 py-4 text-base font-bold text-white shadow-md shadow-[#012289]/20 transition hover:bg-maxin-cyan hover:shadow-lg active:scale-[0.99] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#1a9cc4]/40 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {busy ? "Submitting…" : "Submit Application"}
           </button>

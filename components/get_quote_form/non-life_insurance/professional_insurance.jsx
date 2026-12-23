@@ -6,6 +6,7 @@ import SuccessModal from "../../success_message";
 import CaptchaModal from "../../capcha";
 import useBirthdayAge from "../../../lib/userBirthdayAge";
 import RoundedSelect from "../../../components/rounded_select";
+import { notifyAdmin } from "../../../lib/notifyAdmin"
 
 const SEX_OPTIONS = ["Male", "Female"];
 
@@ -78,15 +79,16 @@ export default function ProfessionalIndemnity() {
         return;
       }
 
-      const { error } = await ProfessionalIndemnityForm(
-        new FormData(formRef.current)
-      );
+      const formData = new FormData(formRef.current);
+      const { error } = await ProfessionalIndemnityForm(formData);
 
       if (error) {
         console.error(error.message, error.code, error.details, error.hint);
         setCaptchaError("Something went wrong. Please try again.");
         return;
       }
+
+      await notifyAdmin(formData, "Prefessional Indemnity Insurance");
 
       formRef.current.reset();
       resetAge();
